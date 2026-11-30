@@ -1,0 +1,20 @@
+// PrivacyGovernance /root/RequestExecution — trigger afterModify "ReferenceOnDone".
+// When an erasure order to an external system becomes DONE — whoever says so: the system's acknowledgement on Kafka
+// (Connectors feed), its report through the contract (erasure.acknowledge), or a person in the UI for a manual system —
+// the person's reference in that system is marked ANONYMIZED (DELETED for a deletion order) and seen now.
+uses core.data as db;
+uses core.datetime as dtm;
+
+export procedure onAfterModify()
+begin
+  if isNull(_ebx.record.systemReference) then return;
+  if _ebx.record.status <> 'DONE' then return;
+  if isNotNull(_ebx.previousRecord.status) and _ebx.previousRecord.status = 'DONE' then return;
+  const refTable := db.findTable<.SystemReference>(_ebx.dataset);
+  var ref := db.lookupRecordByFullXPathForUpdate(_ebx.transaction, refTable,
+    '/root/SystemReference[./id=' | _ebx.record.systemReference.id | ']');
+  if isNull(ref) then return;
+  if _ebx.record.action = 'DELETE' then ref.status := 'DELETED'; else ref.status := 'ANONYMIZED';
+  ref.lastSeen := dtm.now();
+  db.saveRecord(ref);
+end

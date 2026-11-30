@@ -1,0 +1,532 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Demande de personne",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/DataSubjectRequest",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "req",
+   "label": {
+    "en-US": "Request",
+    "fr-FR": "Demande"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "hero",
+        "id": "hero",
+        "title": "/subject",
+        "sub": [
+         "/requestType",
+         "/receivedAt"
+        ],
+        "chips": [
+         "/regulations"
+        ],
+        "status": "/status"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "stepper",
+        "id": "steps",
+        "title": {
+         "en-US": "Progress",
+         "fr-FR": "Avancement"
+        },
+        "field": "/status",
+        "steps": [
+         "RECEIVED",
+         "IDENTITY_PENDING",
+         "IN_PROGRESS",
+         "EXTENDED",
+         "ANSWERED",
+         "CLOSED"
+        ],
+        "exits": [
+         "REJECTED"
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 2,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_req",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/dueDate",
+          "w": "relativeDate",
+          "warnDays": 5
+         },
+         {
+          "p": "/extendedDueDate",
+          "w": "relativeDate",
+          "warnDays": 5
+         },
+         {
+          "p": "/status",
+          "w": "badgeMap",
+          "colors": {
+           "RECEIVED": "info",
+           "IDENTITY_PENDING": "warn",
+           "IN_PROGRESS": "accent",
+           "EXTENDED": "warn",
+           "ANSWERED": "ok",
+           "CLOSED": "muted",
+           "REJECTED": "bad"
+          }
+         },
+         {
+          "p": "/decision",
+          "w": "badgeMap",
+          "colors": {
+           "FULL": "ok",
+           "PARTIAL": "warn",
+           "REFUSED": "bad"
+          }
+         },
+         {
+          "p": "/regulations",
+          "w": "tags"
+         },
+         {
+          "p": "/respondedAt",
+          "w": "relativeDate"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ],
+      [
+       {
+        "type": "checklist",
+        "id": "ready",
+        "title": {
+         "en-US": "Before answering",
+         "fr-FR": "Avant de répondre"
+        },
+        "items": [
+         {
+          "label": {
+           "en-US": "Person identified",
+           "fr-FR": "Personne identifiée"
+          },
+          "when": {
+           "filled": "/subject"
+          },
+          "go": "/subject"
+         },
+         {
+          "label": {
+           "en-US": "Identity verified",
+           "fr-FR": "Identité vérifiée"
+          },
+          "when": {
+           "filled": "/identityVerifiedAt"
+          },
+          "go": "/identityVerifiedAt"
+         },
+         {
+          "label": {
+           "en-US": "Regulations known",
+           "fr-FR": "Réglementations connues"
+          },
+          "when": {
+           "filled": "/regulations"
+          },
+          "go": "/regulations"
+         },
+         {
+          "label": {
+           "en-US": "Extension justified",
+           "fr-FR": "Prolongation motivée"
+          },
+          "when": {
+           "xpath": "osd:is-null(./extended) or ./extended = 'false' or osd:is-not-null(./extensionReason)"
+          },
+          "go": "/extensionReason"
+         },
+         {
+          "label": {
+           "en-US": "Decision taken",
+           "fr-FR": "Décision prise"
+          },
+          "when": {
+           "filled": "/decision"
+          },
+          "go": "/decision"
+         },
+         {
+          "label": {
+           "en-US": "Refusal grounded on an article",
+           "fr-FR": "Refus fondé sur un article"
+          },
+          "when": {
+           "xpath": "osd:is-null(./decision) or ./decision = 'FULL' or osd:is-not-null(./refusalArticle)"
+          },
+          "go": "/refusalArticle"
+         },
+         {
+          "label": {
+           "en-US": "Answer written",
+           "fr-FR": "Réponse rédigée"
+          },
+          "when": {
+           "filled": "/responseToSubject"
+          },
+          "go": "/responseToSubject"
+         }
+        ],
+        "hideCreate": true
+       }
+      ]
+     ],
+     "ratio": "21"
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "linked",
+        "id": "person",
+        "title": {
+         "en-US": "Person",
+         "fr-FR": "Personne"
+        },
+        "fk": "/subject",
+        "fields": [
+         "/goldenKey",
+         "/domain",
+         "/residenceCountry",
+         "/applicableRegulations",
+         "/status"
+        ],
+        "open": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_req",
+        "title": {
+         "en-US": "Request",
+         "fr-FR": "Demande"
+        },
+        "fields": [
+         {
+          "p": "/requestType"
+         },
+         {
+          "p": "/subject",
+          "w": "nocreate"
+         },
+         {
+          "p": "/regulations"
+         },
+         {
+          "p": "/receivedAt"
+         },
+         {
+          "p": "/channel"
+         },
+         {
+          "p": "/identityVerifiedAt",
+          "ro": true
+         },
+         {
+          "p": "/identityVerifiedHow",
+          "ro": true
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_time",
+        "title": {
+         "en-US": "Deadline",
+         "fr-FR": "Délai"
+        },
+        "fields": [
+         {
+          "p": "/dueDate",
+          "ro": true
+         },
+         {
+          "p": "/extended"
+         },
+         {
+          "p": "/extensionReason",
+          "showIf": {
+           "field": "/extended",
+           "in": [
+            "true"
+           ]
+          },
+          "mandatoryIf": {
+           "field": "/extended",
+           "in": [
+            "true"
+           ]
+          }
+         },
+         {
+          "p": "/extendedDueDate",
+          "ro": true,
+          "showIf": {
+           "field": "/extended",
+           "in": [
+            "true"
+           ]
+          }
+         },
+         {
+          "p": "/pauses",
+          "wide": true
+         }
+        ],
+        "note": {
+         "en-US": "Due dates are computed from the regulations, the identity check and the pauses.",
+         "fr-FR": "Les échéances sont calculées depuis les réglementations, la vérification d'identité et les suspensions."
+        }
+       }
+      ]
+     ],
+     "section": {
+      "on": true,
+      "title": {
+       "en-US": "Deadline, extension and pauses",
+       "fr-FR": "Délai, prolongation et suspensions"
+      },
+      "collapsed": false
+     }
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_ans",
+        "title": {
+         "en-US": "Decision and answer",
+         "fr-FR": "Décision et réponse"
+        },
+        "fields": [
+         {
+          "p": "/status"
+         },
+         {
+          "p": "/decision"
+         },
+         {
+          "p": "/refusalArticle",
+          "showIf": {
+           "field": "/decision",
+           "in": [
+            "REFUSED",
+            "PARTIAL"
+           ]
+          }
+         },
+         {
+          "p": "/responseToSubject",
+          "w": "area",
+          "wide": true
+         },
+         {
+          "p": "/respondedAt"
+         },
+         {
+          "p": "/responseChannel"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_notes",
+        "title": {
+         "en-US": "Internal notes",
+         "fr-FR": "Notes internes"
+        },
+        "fields": [
+         {
+          "p": "/internalNotes",
+          "w": "area",
+          "wide": true
+         }
+        ]
+       }
+      ]
+     ],
+     "section": {
+      "on": true,
+      "title": {
+       "en-US": "Internal notes",
+       "fr-FR": "Notes internes"
+      },
+      "collapsed": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "exec",
+   "label": {
+    "en-US": "Execution by system",
+    "fr-FR": "Exécution par système"
+   },
+   "count": [
+    "/executions"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_exec",
+        "a": "/executions",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "idc",
+   "label": {
+    "en-US": "Identity checks",
+    "fr-FR": "Contrôles d'identité"
+   },
+   "count": [
+    "/identityChecks"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_idc",
+        "a": "/identityChecks",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "follow",
+   "label": {
+    "en-US": "Follow-up",
+    "fr-FR": "Suivi"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 2,
+     "blocks": [
+      [
+       {
+        "type": "workflowTasks",
+        "id": "wf",
+        "title": {
+         "en-US": "Workflow in progress",
+         "fr-FR": "Workflow en cours"
+        },
+        "variables": "requestId,requestXPath"
+       }
+      ],
+      [
+       {
+        "type": "recordInfo",
+        "id": "info",
+        "title": {
+         "en-US": "Record",
+         "fr-FR": "Enregistrement"
+        },
+        "style": "grid",
+        "relative": true
+       }
+      ]
+     ],
+     "ratio": "21"
+    }
+   ]
+  }
+ ]
+}

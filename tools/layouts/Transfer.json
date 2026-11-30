@@ -1,0 +1,132 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Destinataire et transfert",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/Transfer",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Recipient",
+    "fr-FR": "Destinataire"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "linked",
+        "id": "act",
+        "title": {
+         "en-US": "Processing activity",
+         "fr-FR": "Activité de traitement"
+        },
+        "fk": "/activity",
+        "fields": [
+         "/controllerRole",
+         "/status"
+        ],
+        "open": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_tr",
+        "title": {
+         "en-US": "Recipient and transfer",
+         "fr-FR": "Destinataire et transfert"
+        },
+        "fields": [
+         {
+          "p": "/activity",
+          "w": "nocreate"
+         },
+         {
+          "p": "/recipient"
+         },
+         {
+          "p": "/country"
+         },
+         {
+          "p": "/safeguard"
+         },
+         {
+          "p": "/note",
+          "w": "area",
+          "wide": true
+         }
+        ],
+        "note": {
+         "en-US": "Safeguard: the GDPR one; the other regulations have theirs in the tab \"Safeguard per regulation\".",
+         "fr-FR": "Garantie : celle du RGPD ; les autres réglementations ont la leur dans l'onglet « Garantie par réglementation »."
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bases",
+   "label": {
+    "en-US": "Safeguard per regulation",
+    "fr-FR": "Garantie par réglementation"
+   },
+   "count": [
+    "/bases"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_bases",
+        "a": "/bases",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+// PrivacyGovernance /root/DataSubject — trigger beforeCreate "RegulationsOnCreate".
+// Sets the status ACTIVE when none is given; fills the applicable regulations from the country of residence, unless the person is created with some already.
+import Privacy.lib.subjects as sj;
+uses core.string as str;
+uses core.list as list;
+uses core.complex as cp;
+
+export procedure onBeforeCreate()
+begin
+  if isNull(_ebx.record.status) then _ebx.record.status := 'ACTIVE';
+  if isNull(_ebx.record.residenceCountry) then return;
+  var regs := _ebx.record.applicableRegulations;
+  if regs.size > 0 then return;
+  const codes := sj.applicableCodes(_ebx.dataset, _ebx.record.residenceCountry.code);
+  if codes = '' then return;
+  for code in str.splitWith(codes, '[|]') do
+  begin
+    var fk := cp.foreignKeyOf<typeof regs[*]>();
+    fk.code := code;
+    list.add(regs, fk);
+  end
+  _ebx.record.applicableRegulations := regs;
+end

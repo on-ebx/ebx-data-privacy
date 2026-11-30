@@ -1,0 +1,16 @@
+// PrivacyGovernance /root/BreachNotification — trigger beforeModify "StatusOnNotified".
+// When the date the authority was notified is entered (the contract's breach.notified, or a person in the form), the
+// status follows: NOTIFIED, or NOTIFIED_LATE past the deadline. Clearing the date puts it back to notify.
+uses core.datetime as dtm;
+
+export procedure onBeforeModify()
+begin
+  const next := _ebx.nextRecord;
+  if isNull(next.notifiedAt) then
+  begin
+    if next.status = 'NOTIFIED' or next.status = 'NOTIFIED_LATE' then next.status := 'TO_NOTIFY';
+    return;
+  end
+  if isNotNull(next.dueAt) and dtm.seconds(next.dueAt, next.notifiedAt) > 0 then next.status := 'NOTIFIED_LATE';
+  else next.status := 'NOTIFIED';
+end

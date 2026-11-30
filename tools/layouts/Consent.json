@@ -1,0 +1,207 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Consentement",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/Consent",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Consent",
+    "fr-FR": "Consentement"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_c",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/status",
+          "w": "badgeMap",
+          "colors": {
+           "GRANTED": "ok",
+           "REFUSED": "bad",
+           "WITHDRAWN": "warn",
+           "SUPERSEDED": "muted"
+          }
+         },
+         {
+          "p": "/givenAt",
+          "w": "relativeDate"
+         },
+         {
+          "p": "/withdrawnAt",
+          "w": "relativeDate"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 2,
+     "ratio": "11",
+     "blocks": [
+      [
+       {
+        "type": "linked",
+        "id": "pur",
+        "title": {
+         "en-US": "Purpose",
+         "fr-FR": "Finalité"
+        },
+        "fk": "/purpose",
+        "fields": [
+         "/legalBasis",
+         "/retentionMonths",
+         "/activity"
+        ],
+        "open": true
+       }
+      ],
+      [
+       {
+        "type": "recordInfo",
+        "id": "info",
+        "title": {
+         "en-US": "Record",
+         "fr-FR": "Enregistrement"
+        },
+        "style": "grid",
+        "relative": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_c",
+        "title": {
+         "en-US": "Consent",
+         "fr-FR": "Consentement"
+        },
+        "fields": [
+         {
+          "p": "/subject",
+          "w": "nocreate"
+         },
+         {
+          "p": "/purpose",
+          "w": "nocreate"
+         },
+         {
+          "p": "/consentText"
+         },
+         {
+          "p": "/status",
+          "w": "radio"
+         },
+         {
+          "p": "/givenAt"
+         },
+         {
+          "p": "/channel"
+         },
+         {
+          "p": "/proofReference"
+         },
+         {
+          "p": "/withdrawnAt",
+          "showIf": {
+           "field": "/status",
+           "in": [
+            "WITHDRAWN"
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_par",
+        "title": {
+         "en-US": "Parental consent",
+         "fr-FR": "Consentement parental"
+        },
+        "fields": [
+         {
+          "p": "/parentalConsent",
+          "w": "yesno"
+         },
+         {
+          "p": "/parentReference",
+          "showIf": {
+           "field": "/parentalConsent",
+           "in": [
+            "true"
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     ],
+     "section": {
+      "on": true,
+      "title": {
+       "en-US": "Parental consent",
+       "fr-FR": "Consentement parental"
+      },
+      "collapsed": true
+     }
+    }
+   ]
+  }
+ ]
+}

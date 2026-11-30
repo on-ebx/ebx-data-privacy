@@ -1,0 +1,30 @@
+// PrivacyGovernance /root/DataSubject — trigger beforeModify "RegulationsOnModify".
+// When the country of residence changes, the applicable regulations are recomputed from it (a list kept by hand
+// otherwise: the DPO may add a regulation that applies for another reason, such as the controller's establishment).
+import Privacy.lib.subjects as sj;
+uses core.string as str;
+uses core.list as list;
+uses core.complex as cp;
+
+export procedure onBeforeModify()
+begin
+  var before := '';
+  var after := '';
+  if isNotNull(_ebx.record.residenceCountry) then before := _ebx.record.residenceCountry.code;
+  if isNotNull(_ebx.nextRecord.residenceCountry) then after := _ebx.nextRecord.residenceCountry.code;
+  if before = after then return;
+  var regs := _ebx.nextRecord.applicableRegulations;
+  list.clear(regs);
+  if after <> '' then
+  begin
+    const codes := sj.applicableCodes(_ebx.dataset, after);
+    if codes <> '' then
+      for code in str.splitWith(codes, '[|]') do
+      begin
+        var fk := cp.foreignKeyOf<typeof regs[*]>();
+        fk.code := code;
+        list.add(regs, fk);
+      end
+  end
+  _ebx.nextRecord.applicableRegulations := regs;
+end

@@ -1,0 +1,27 @@
+// PrivacyGovernance /root/Purpose/legalBasis — node constraint "ConsentTextRequired".
+// A purpose based on consent must be able to show the text the person accepted (GDPR art. 7(1)): at least one
+// ConsentText for it. A warning, not an error: the purpose has to exist before its text can be written.
+uses core.data as db;
+uses core.message as msg;
+uses core.validation as v;
+
+export procedure check(record: .Purpose)
+begin
+  if isNull(record.legalBasis) or isNull(record.id) then return;
+  var qb := db.createQuery('select b.code as code from p."LegalBasis" b where b.id = ?');
+  db.addDataset(qb, 'p', _ebx.dataset);
+  db.setParameter(qb, 0i, record.legalBasis.id);
+  const b := db.fetchFirst(qb);
+  if isNull(b) or db.field<string>(b, 'code') <> 'CONSENT' then return;
+  var qt := db.createQuery('select count(*) as n from p."ConsentText" t where t.purpose.id = ?');
+  db.addDataset(qt, 'p', _ebx.dataset);
+  db.setParameter(qt, 0i, record.id);
+  const t := db.fetchFirst(qt);
+  if isNotNull(t) and db.field<decimal>(t, 'n') > 0 then return;
+  msg.addWarning('Finalité fondée sur le consentement sans texte de consentement : la preuve de ce qui a été accepté manque (RGPD art. 7(1)). / Purpose based on consent with no consent text: there is no proof of what was accepted (GDPR art. 7(1)).');
+end
+
+export procedure setup()
+begin
+  v.addDependencyToInsertAndDelete('/root/ConsentText');
+end

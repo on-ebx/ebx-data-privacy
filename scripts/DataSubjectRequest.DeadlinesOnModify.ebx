@@ -1,0 +1,35 @@
+// PrivacyGovernance /root/DataSubjectRequest — trigger beforeModify "DeadlinesOnModify".
+// Takes the person's applicable regulations when the request names none, then recomputes the due dates on every save: type, regulations, receipt, identity check, extension or pauses may have changed.
+import Privacy.lib.deadlines as dl;
+uses core.data as db;
+uses core.list as list;
+uses core.complex as cp;
+uses core.string as str;
+
+export procedure onBeforeModify()
+begin
+  if isNotNull(_ebx.nextRecord.subject) then
+  begin
+    var regs := _ebx.nextRecord.regulations;
+    if regs.size = 0 then
+    begin
+      const persons := db.findTable<.DataSubject>(_ebx.dataset);
+      const person := db.lookupRecordByFullXPath(persons, '/root/DataSubject[./id=\'' | str.replaceAll(_ebx.nextRecord.subject.id, '\'', '\'\'') | '\']');
+      if isNotNull(person) then
+      begin
+        for r in person.applicableRegulations do
+        begin
+          var fk := cp.foreignKeyOf<typeof regs[*]>();
+          fk.code := r.code;
+          list.add(regs, fk);
+        end
+        _ebx.nextRecord.regulations := regs;
+      end
+    end
+  end
+  _ebx.nextRecord.dueDate := dl.dueDate(_ebx.nextRecord, _ebx.dataset, false);
+  if isNotNull(_ebx.nextRecord.extended) and _ebx.nextRecord.extended then
+    _ebx.nextRecord.extendedDueDate := dl.dueDate(_ebx.nextRecord, _ebx.dataset, true);
+  else
+    _ebx.nextRecord.extendedDueDate := null;
+end

@@ -1,0 +1,448 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Personne",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/DataSubject",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Person",
+    "fr-FR": "Personne"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "hero",
+        "id": "hero",
+        "title": "/id",
+        "sub": [
+         "/goldenKey",
+         "/domain"
+        ],
+        "chips": [
+         "/applicableRegulations"
+        ],
+        "status": "/status"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_subj",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/status",
+          "w": "badgeMap",
+          "colors": {
+           "ACTIVE": "info",
+           "RESTRICTED": "warn",
+           "PARTIALLY_ANONYMIZED": "warn",
+           "ANONYMIZED": "muted",
+           "ERASED": "muted"
+          }
+         },
+         {
+          "p": "/residenceCountry",
+          "w": "country"
+         },
+         {
+          "p": "/applicableRegulations",
+          "w": "tags"
+         },
+         {
+          "p": "/lastContact",
+          "w": "relativeDate"
+         },
+         {
+          "p": "/relationEnd",
+          "w": "relativeDate"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 2,
+     "ratio": "11",
+     "blocks": [
+      [
+       {
+        "type": "facts",
+        "id": "facts",
+        "title": {
+         "en-US": "At a glance",
+         "fr-FR": "En un coup d'œil"
+        },
+        "items": [
+         "/status",
+         "/relationEnd",
+         "/lastContact"
+        ],
+        "count": "/requests"
+       }
+      ],
+      [
+       {
+        "type": "recordInfo",
+        "id": "info",
+        "title": {
+         "en-US": "Record",
+         "fr-FR": "Enregistrement"
+        },
+        "style": "grid",
+        "relative": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_id",
+        "title": {
+         "en-US": "Identification",
+         "fr-FR": "Identification"
+        },
+        "fields": [
+         {
+          "p": "/id"
+         },
+         {
+          "p": "/domain",
+          "w": "nocreate"
+         },
+         {
+          "p": "/goldenKey",
+          "w": "masked",
+          "visible": 4,
+          "revealRoles": [
+           "PrivacyOffice"
+          ]
+         },
+         {
+          "p": "/category"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_reg",
+        "title": {
+         "en-US": "Residence and regulations",
+         "fr-FR": "Résidence et réglementations"
+        },
+        "fields": [
+         {
+          "p": "/residenceCountry"
+         },
+         {
+          "p": "/applicableRegulations"
+         }
+        ],
+        "note": {
+         "en-US": "Computed from the country of residence when it changes; may be completed by hand.",
+         "fr-FR": "Calculées depuis le pays de résidence quand il change ; complétables à la main."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_life",
+        "title": {
+         "en-US": "Status and relation",
+         "fr-FR": "Statut et relation"
+        },
+        "fields": [
+         {
+          "p": "/status"
+         },
+         {
+          "p": "/relationEnd"
+         },
+         {
+          "p": "/lastContact"
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data",
+   "label": {
+    "en-US": "Their data",
+    "fr-FR": "Ses données"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "custom",
+        "id": "pdata",
+        "cls": "privacy.personalData",
+        "title": {
+         "en-US": "Where their data is (read live)",
+         "fr-FR": "Où sont ses données (lu en direct)"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "custom",
+        "id": "eplan",
+        "cls": "privacy.erasurePlan",
+        "title": {
+         "en-US": "If they asked for erasure today",
+         "fr-FR": "S'il demandait l'effacement aujourd'hui"
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chrono",
+   "label": {
+    "en-US": "Chronology",
+    "fr-FR": "Chronologie"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 2,
+     "blocks": [
+      [
+       {
+        "type": "timeline",
+        "id": "tl_req",
+        "title": {
+         "en-US": "Requests",
+         "fr-FR": "Demandes"
+        },
+        "a": "/requests",
+        "date": "/receivedAt",
+        "titleField": "/requestType",
+        "detail": "/decision",
+        "color": {
+         "field": "/status",
+         "map": {
+          "RECEIVED": "info",
+          "IDENTITY_PENDING": "warn",
+          "IN_PROGRESS": "accent",
+          "EXTENDED": "warn",
+          "ANSWERED": "ok",
+          "CLOSED": "muted",
+          "REJECTED": "bad"
+         }
+        },
+        "max": 10
+       }
+      ],
+      [
+       {
+        "type": "timeline",
+        "id": "tl_cons",
+        "title": {
+         "en-US": "Consents",
+         "fr-FR": "Consentements"
+        },
+        "a": "/consents",
+        "date": "/givenAt",
+        "titleField": "/purpose",
+        "detail": "/channel",
+        "color": {
+         "field": "/status",
+         "map": {
+          "GRANTED": "ok",
+          "REFUSED": "bad",
+          "WITHDRAWN": "warn",
+          "SUPERSEDED": "muted"
+         }
+        },
+        "max": 10
+       }
+      ]
+     ],
+     "ratio": "11"
+    }
+   ]
+  },
+  {
+   "id": "refs",
+   "label": {
+    "en-US": "In the systems",
+    "fr-FR": "Dans les systèmes"
+   },
+   "count": [
+    "/references"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_refs",
+        "a": "/references",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "consents",
+   "label": {
+    "en-US": "Consents",
+    "fr-FR": "Consentements"
+   },
+   "count": [
+    "/consents"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_consents",
+        "a": "/consents",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "requests",
+   "label": {
+    "en-US": "Requests",
+    "fr-FR": "Demandes"
+   },
+   "count": [
+    "/requests"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_requests",
+        "a": "/requests",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holds",
+   "label": {
+    "en-US": "Legal holds",
+    "fr-FR": "Gels légaux"
+   },
+   "count": [
+    "/holds"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_holds",
+        "a": "/holds",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

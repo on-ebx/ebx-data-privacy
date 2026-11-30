@@ -1,0 +1,131 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Table enregistrée",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/RegisteredTable",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Table",
+    "fr-FR": "Table"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "chart",
+        "id": "cat",
+        "title": {
+         "en-US": "Fields by category",
+         "fr-FR": "Champs par catégorie"
+        },
+        "a": "/fields",
+        "by": "/category",
+        "measure": {
+         "fn": "count"
+        },
+        "shape": "donut",
+        "top": 6
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_t",
+        "title": {
+         "en-US": "Table",
+         "fr-FR": "Table"
+        },
+        "fields": [
+         {
+          "p": "/domain",
+          "w": "nocreate"
+         },
+         {
+          "p": "/tablePath",
+          "w": "mono"
+         },
+         {
+          "p": "/pathToSubject",
+          "w": "mono"
+         },
+         {
+          "p": "/historized",
+          "w": "yesno"
+         },
+         {
+          "p": "/onErasure",
+          "w": "radio"
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fields",
+   "label": {
+    "en-US": "Personal data fields",
+    "fr-FR": "Champs personnels"
+   },
+   "count": [
+    "/fields"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_fields",
+        "a": "/fields",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

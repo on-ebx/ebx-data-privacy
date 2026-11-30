@@ -1,0 +1,134 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Finalité",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/Purpose",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Purpose",
+    "fr-FR": "Finalité"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "linked",
+        "id": "act",
+        "title": {
+         "en-US": "Processing activity",
+         "fr-FR": "Activité de traitement"
+        },
+        "fk": "/activity",
+        "fields": [
+         "/controllerRole",
+         "/status",
+         "/domain"
+        ],
+        "open": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_pur",
+        "title": {
+         "en-US": "Purpose",
+         "fr-FR": "Finalité"
+        },
+        "fields": [
+         {
+          "p": "/activity",
+          "w": "nocreate"
+         },
+         {
+          "p": "/label"
+         },
+         {
+          "p": "/legalBasis"
+         },
+         {
+          "p": "/consentRequired",
+          "w": "yesno"
+         },
+         {
+          "p": "/saleOrSharing",
+          "w": "yesno"
+         },
+         {
+          "p": "/usesSensitiveData",
+          "w": "yesno"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_ret",
+        "title": {
+         "en-US": "Retention",
+         "fr-FR": "Conservation"
+        },
+        "fields": [
+         {
+          "p": "/retentionMonths",
+          "label": {
+           "en-US": "Retention (months)",
+           "fr-FR": "Conservation (mois)"
+          }
+         },
+         {
+          "p": "/retentionStart"
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

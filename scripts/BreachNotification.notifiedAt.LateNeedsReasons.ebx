@@ -1,0 +1,21 @@
+// PrivacyGovernance /root/BreachNotification/notifiedAt — node constraint "LateNeedsReasons".
+// On notifiedAt, not lateReason: a node constraint is not evaluated on an empty value (ConstraintOnNull is), and the
+// empty reason is exactly the case to catch.
+// A notification made after its deadline must give the reasons for the delay (GDPR art. 33(1), UK GDPR art. 33(1)).
+uses core.datetime as dtm;
+uses core.message as msg;
+uses core.validation as v;
+
+export procedure check(record: .BreachNotification)
+begin
+  if isNull(record.notifiedAt) or isNull(record.dueAt) then return;
+  if dtm.seconds(record.dueAt, record.notifiedAt) <= 0 then return;
+  if isNotNull(record.lateReason) and record.lateReason <> '' then return;
+  msg.addError('Notification faite après l\'échéance : indiquer les motifs du retard (RGPD art. 33, paragraphe 1). / Notified after the deadline: give the reasons for the delay (GDPR art. 33(1)).');
+end
+
+export procedure setup()
+begin
+  v.addDependencyToModify('/root/BreachNotification/lateReason');
+  v.addDependencyToModify('/root/BreachNotification/dueAt');
+end

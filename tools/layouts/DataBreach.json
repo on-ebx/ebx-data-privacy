@@ -1,0 +1,261 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Violation de données",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/DataBreach",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Breach",
+    "fr-FR": "Violation"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "hero",
+        "id": "hero",
+        "title": "/title",
+        "sub": [
+         "/discoveredAt",
+         "/breachType"
+        ],
+        "chips": [
+         "/categories"
+        ],
+        "status": "/riskLevel"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_br",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/riskLevel",
+          "w": "badgeMap",
+          "colors": {
+           "NONE": "ok",
+           "RISK": "warn",
+           "HIGH_RISK": "bad"
+          }
+         },
+         {
+          "p": "/countries",
+          "w": "tags"
+         },
+         {
+          "p": "/categories",
+          "w": "tags"
+         },
+         {
+          "p": "/discoveredAt",
+          "w": "relativeDate"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "facts",
+        "id": "facts",
+        "title": {
+         "en-US": "At a glance",
+         "fr-FR": "En un coup d'œil"
+        },
+        "items": [
+         "/riskLevel",
+         "/subjectCount",
+         "/closedAt"
+        ],
+        "count": "/notifications"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_b",
+        "title": {
+         "en-US": "Breach",
+         "fr-FR": "Violation"
+        },
+        "fields": [
+         {
+          "p": "/title"
+         },
+         {
+          "p": "/discoveredAt"
+         },
+         {
+          "p": "/breachType",
+          "w": "radio"
+         },
+         {
+          "p": "/description",
+          "w": "area",
+          "wide": true
+         },
+         {
+          "p": "/systems"
+         }
+        ],
+        "note": {
+         "en-US": "Fill the persons affected per country (tab \"Scope\"), then Actions › Notification calendar.",
+         "fr-FR": "Renseignez les personnes touchées par pays (onglet « Périmètre »), puis Actions › Calendrier de notification."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_scope",
+        "title": {
+         "en-US": "Scope and risk",
+         "fr-FR": "Étendue et risque"
+        },
+        "fields": [
+         {
+          "p": "/subjectCount"
+         },
+         {
+          "p": "/categories"
+         },
+         {
+          "p": "/countries"
+         },
+         {
+          "p": "/riskLevel",
+          "w": "radio"
+         },
+         {
+          "p": "/measures",
+          "w": "area",
+          "wide": true
+         },
+         {
+          "p": "/closedAt"
+         }
+        ],
+        "toneIf": {
+         "if": "./riskLevel = 'HIGH_RISK'",
+         "then": "bad"
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "label": {
+    "en-US": "Scope",
+    "fr-FR": "Périmètre"
+   },
+   "count": [
+    "/scope"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_scope",
+        "a": "/scope",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notif",
+   "label": {
+    "en-US": "Notifications",
+    "fr-FR": "Notifications"
+   },
+   "count": [
+    "/notifications"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_notif",
+        "a": "/notifications",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

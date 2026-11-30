@@ -1,0 +1,256 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Notification de violation",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/BreachNotification",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Notification",
+    "fr-FR": "Notification"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "hero",
+        "id": "hero",
+        "title": "/authority",
+        "sub": [
+         "/regulation",
+         "/countries"
+        ],
+        "chips": [
+         "/notificationType"
+        ],
+        "status": "/status"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_n",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/status",
+          "w": "badgeMap",
+          "colors": {
+           "TO_NOTIFY": "warn",
+           "NOTIFIED": "ok",
+           "NOTIFIED_LATE": "warn",
+           "OVERDUE": "bad",
+           "NOT_REQUIRED": "muted"
+          }
+         },
+         {
+          "p": "/dueAt",
+          "w": "relativeDate",
+          "warnDays": 1
+         },
+         {
+          "p": "/subjectsDueAt",
+          "w": "relativeDate",
+          "warnDays": 3
+         },
+         {
+          "p": "/subjectsRequired",
+          "w": "boolIcon"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "linked",
+        "id": "br",
+        "title": {
+         "en-US": "Breach",
+         "fr-FR": "Violation"
+        },
+        "fk": "/breach",
+        "fields": [
+         "/title",
+         "/discoveredAt",
+         "/riskLevel"
+        ],
+        "open": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_n",
+        "title": {
+         "en-US": "To the authority",
+         "fr-FR": "À l'autorité"
+        },
+        "fields": [
+         {
+          "p": "/breach",
+          "w": "nocreate"
+         },
+         {
+          "p": "/regulation",
+          "ro": true
+         },
+         {
+          "p": "/authority",
+          "ro": true
+         },
+         {
+          "p": "/notificationType",
+          "w": "radio"
+         },
+         {
+          "p": "/persons",
+          "ro": true
+         },
+         {
+          "p": "/countries",
+          "ro": true
+         },
+         {
+          "p": "/dueAt",
+          "ro": true
+         },
+         {
+          "p": "/notifiedAt"
+         },
+         {
+          "p": "/reference"
+         },
+         {
+          "p": "/lateReason",
+          "w": "area",
+          "wide": true
+         }
+        ],
+        "note": {
+         "en-US": "Enter the date of the notification and the authority's reference; after the deadline, the reasons for the delay are required.",
+         "fr-FR": "Saisissez la date de la notification et la référence de l'autorité ; après l'échéance, les motifs du retard sont requis."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_s",
+        "title": {
+         "en-US": "To the persons",
+         "fr-FR": "Aux personnes"
+        },
+        "fields": [
+         {
+          "p": "/subjectsRequired",
+          "ro": true
+         },
+         {
+          "p": "/subjectsDueAt",
+          "ro": true
+         },
+         {
+          "p": "/subjectsInformedAt"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_r",
+        "title": {
+         "en-US": "Rule applied",
+         "fr-FR": "Règle appliquée"
+        },
+        "fields": [
+         {
+          "p": "/rule",
+          "w": "area",
+          "wide": true,
+          "ro": true
+         },
+         {
+          "p": "/status",
+          "ro": true
+         }
+        ]
+       }
+      ]
+     ],
+     "section": {
+      "on": true,
+      "title": {
+       "en-US": "Rule applied",
+       "fr-FR": "Règle appliquée"
+      },
+      "collapsed": true
+     }
+    }
+   ]
+  }
+ ]
+}

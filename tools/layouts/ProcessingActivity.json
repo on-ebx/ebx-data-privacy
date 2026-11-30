@@ -1,0 +1,374 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Activité de traitement",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/ProcessingActivity",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Activity",
+    "fr-FR": "Activité"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "hero",
+        "id": "hero",
+        "title": "/name",
+        "sub": [
+         "/controllerRole",
+         "/internalOwner"
+        ],
+        "chips": [
+         "/dataCategories"
+        ],
+        "status": "/status"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 2,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_act",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/status",
+          "w": "badgeMap",
+          "colors": {
+           "DRAFT": "muted",
+           "ACTIVE": "ok",
+           "RETIRED": "muted"
+          }
+         },
+         {
+          "p": "/highRisk",
+          "w": "boolIcon",
+          "labels": {
+           "true": {
+            "en-US": "Yes",
+            "fr-FR": "Oui"
+           },
+           "false": {
+            "en-US": "No",
+            "fr-FR": "Non"
+           }
+          }
+         },
+         {
+          "p": "/dpiaRequired",
+          "w": "boolIcon",
+          "labels": {
+           "true": {
+            "en-US": "Yes",
+            "fr-FR": "Oui"
+           },
+           "false": {
+            "en-US": "No",
+            "fr-FR": "Non"
+           }
+          }
+         },
+         {
+          "p": "/dpiaDone",
+          "w": "boolIcon",
+          "labels": {
+           "true": {
+            "en-US": "Yes",
+            "fr-FR": "Oui"
+           },
+           "false": {
+            "en-US": "No",
+            "fr-FR": "Non"
+           }
+          }
+         },
+         {
+          "p": "/dataCategories",
+          "w": "tags"
+         },
+         {
+          "p": "/subjectCategories",
+          "w": "tags"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ],
+      [
+       {
+        "type": "completeness",
+        "id": "art30",
+        "title": {
+         "en-US": "Register entry (GDPR art. 30)",
+         "fr-FR": "Fiche du registre (RGPD art. 30)"
+        },
+        "fields": [
+         {
+          "p": "/name",
+          "weight": 2
+         },
+         {
+          "p": "/description",
+          "weight": 2
+         },
+         {
+          "p": "/controllerRole",
+          "weight": 1
+         },
+         {
+          "p": "/internalOwner",
+          "weight": 1
+         },
+         {
+          "p": "/subjectCategories",
+          "weight": 2
+         },
+         {
+          "p": "/dataCategories",
+          "weight": 2
+         },
+         {
+          "p": "/securityMeasures",
+          "weight": 2
+         },
+         {
+          "p": "/domain",
+          "weight": 1
+         },
+         {
+          "p": "/status",
+          "weight": 1
+         }
+        ],
+        "threshold": 80,
+        "listMissing": true
+       }
+      ]
+     ],
+     "ratio": "21"
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "recordInfo",
+        "id": "info",
+        "title": {
+         "en-US": "Record",
+         "fr-FR": "Enregistrement"
+        },
+        "style": "grid",
+        "relative": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_act",
+        "title": {
+         "en-US": "Activity",
+         "fr-FR": "Activité"
+        },
+        "fields": [
+         {
+          "p": "/name"
+         },
+         {
+          "p": "/description",
+          "w": "area",
+          "wide": true
+         },
+         {
+          "p": "/controllerRole",
+          "w": "radio"
+         },
+         {
+          "p": "/internalOwner"
+         },
+         {
+          "p": "/domain",
+          "w": "nocreate"
+         },
+         {
+          "p": "/status"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_data",
+        "title": {
+         "en-US": "Persons and data",
+         "fr-FR": "Personnes et données"
+        },
+        "fields": [
+         {
+          "p": "/subjectCategories"
+         },
+         {
+          "p": "/dataCategories"
+         },
+         {
+          "p": "/securityMeasures",
+          "w": "area",
+          "wide": true
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_dpia",
+        "title": {
+         "en-US": "Impact assessment",
+         "fr-FR": "Analyse d'impact"
+        },
+        "fields": [
+         {
+          "p": "/highRisk",
+          "w": "yesno"
+         },
+         {
+          "p": "/dpiaRequired",
+          "w": "yesno"
+         },
+         {
+          "p": "/dpiaDone",
+          "w": "yesno"
+         },
+         {
+          "p": "/dpiaDate",
+          "showIf": {
+           "field": "/dpiaDone",
+           "in": [
+            "true"
+           ]
+          }
+         }
+        ],
+        "toneIf": {
+         "if": "./dpiaRequired = 'true' and (osd:is-null(./dpiaDone) or ./dpiaDone = 'false')",
+         "then": "warn"
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "purposes",
+   "label": {
+    "en-US": "Purposes",
+    "fr-FR": "Finalités"
+   },
+   "count": [
+    "/purposes"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_purposes",
+        "a": "/purposes",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "transfers",
+   "label": {
+    "en-US": "Recipients and transfers",
+    "fr-FR": "Destinataires et transferts"
+   },
+   "count": [
+    "/transfers"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_transfers",
+        "a": "/transfers",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

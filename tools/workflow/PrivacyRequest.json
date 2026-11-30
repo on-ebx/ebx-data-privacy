@@ -1,0 +1,512 @@
+{
+ "model": {
+  "name": "PrivacyRequest",
+  "label": {
+   "en_US": "Data protection: handle a request",
+   "fr_FR": "Protection des données : instruire une demande"
+  },
+  "description": {
+   "en_US": "Handles a data subject request: instruction, answer put together from the register (access), sent or refused, with the legal due date.",
+   "fr_FR": "Instruit une demande de personne : réponse composée depuis le registre (accès), envoyée ou refusée, dans le délai légal."
+  },
+  "owner": "Badministrator",
+  "launching": {
+   "quick": true,
+   "synchronous": false
+  },
+  "permissionsOnInstances": {
+   "create": "RPrivacyOffice",
+   "administrate": "Badministrator",
+   "view": "RPrivacyOffice",
+   "agentAccessForAdmin": "Badministrator",
+   "agentAccessForInbox": "Badministrator",
+   "creatorIsViewer": true
+  },
+  "modelOrientation": 0,
+  "startNodeId": 1
+ },
+ "dataContext": {
+  "variables": [
+   {
+    "name": "requestId",
+    "direction": "in"
+   },
+   {
+    "name": "requestXPath",
+    "direction": "out"
+   },
+   {
+    "name": "taskKind",
+    "direction": "out"
+   },
+   {
+    "name": "identified",
+    "direction": "out"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "nodeId": 1,
+   "kind": "scriptTask",
+   "label": "Start the instruction",
+   "description": "Sets the request IN_PROGRESS; the due dates are recomputed.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskExecuteScript",
+   "scriptMode": "script",
+   "scriptModePublicationName": "Privacy.workflow.setRequestStatus",
+   "scriptModeParams": [
+    {
+     "name": "requestId",
+     "value": "${requestId}"
+    },
+    {
+     "name": "status",
+     "value": "IN_PROGRESS"
+    }
+   ],
+   "scriptModeOutputMappingParams": [
+    {
+     "name": "requestXPath",
+     "value": "requestXPath"
+    },
+    {
+     "name": "taskKind",
+     "value": "taskKind"
+    },
+    {
+     "name": "identified",
+     "value": "identified"
+    }
+   ],
+   "firstInProcess": true
+  },
+  {
+   "nodeId": 2,
+   "kind": "condition",
+   "label": "Access or portability?",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+   "conditionLibrary": true,
+   "beanParams": [
+    {
+     "name": "value1",
+     "value": "${taskKind}"
+    },
+    {
+     "name": "value2",
+     "value": "DOSSIER"
+    }
+   ]
+  },
+  {
+   "nodeId": 3,
+   "kind": "userTask",
+   "label": "Put together the access dossier",
+   "description": "Check the dossier built from the register, save it into the answer, then send it (or refuse the request with a reason).",
+   "hiddenInGraphicalView": false,
+   "userTaskVersion": 2,
+   "agentAccess": "allowed",
+   "agentGuidance": "askHuman",
+   "serviceDeclarationKey": "ebx-privacy@AccessDossier",
+   "profiles": [
+    "RPrivacyOffice"
+   ],
+   "offeredToProfiles": [
+    "RPrivacyOffice"
+   ],
+   "input": {
+    "parameters": [
+     {
+      "name": "service",
+      "value": "ebx-privacy@AccessDossier"
+     },
+     {
+      "name": "branch",
+      "value": "Privacy"
+     },
+     {
+      "name": "instance",
+      "value": "Privacy"
+     },
+     {
+      "name": "xpath",
+      "value": "${requestXPath}"
+     }
+    ]
+   },
+   "enableReject": true,
+   "enableConfirmationRequest": true,
+   "enableComment": true,
+   "commentStrategyCode": "requiredIfRejected",
+   "customizedAcceptLabel": {
+    "en_US": "Send the answer",
+    "fr_FR": "Envoyer la réponse"
+   },
+   "customizedRejectLabel": {
+    "en_US": "Refuse the request",
+    "fr_FR": "Refuser la demande"
+   },
+   "termination": {
+    "completionStrategy": "allWorkItemsCompleted",
+    "rejectionThreshold": 0
+   }
+  },
+  {
+   "nodeId": 4,
+   "kind": "userTask",
+   "label": "Handle the request",
+   "description": "Carry out the request on the record (answer, decision, executions), then send the answer or refuse it with a reason.",
+   "hiddenInGraphicalView": false,
+   "userTaskVersion": 2,
+   "agentAccess": "allowed",
+   "agentGuidance": "askHuman",
+   "serviceDeclarationKey": "ebx-root-1.0@default",
+   "profiles": [
+    "RPrivacyOffice"
+   ],
+   "offeredToProfiles": [
+    "RPrivacyOffice"
+   ],
+   "input": {
+    "parameters": [
+     {
+      "name": "branch",
+      "value": "Privacy"
+     },
+     {
+      "name": "instance",
+      "value": "Privacy"
+     },
+     {
+      "name": "xpath",
+      "value": "${requestXPath}"
+     },
+     {
+      "name": "firstCallDisplay",
+      "value": "record"
+     }
+    ]
+   },
+   "enableReject": true,
+   "enableConfirmationRequest": true,
+   "enableComment": true,
+   "commentStrategyCode": "requiredIfRejected",
+   "customizedAcceptLabel": {
+    "en_US": "Send the answer",
+    "fr_FR": "Envoyer la réponse"
+   },
+   "customizedRejectLabel": {
+    "en_US": "Refuse the request",
+    "fr_FR": "Refuser la demande"
+   },
+   "termination": {
+    "completionStrategy": "allWorkItemsCompleted",
+    "rejectionThreshold": 0
+   }
+  },
+  {
+   "nodeId": 5,
+   "kind": "condition",
+   "label": "Answer sent?",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsLastUserTaskAccepted",
+   "conditionLibrary": true
+  },
+  {
+   "nodeId": 6,
+   "kind": "scriptTask",
+   "label": "Mark as answered",
+   "description": "Status ANSWERED and answer date.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskExecuteScript",
+   "scriptMode": "script",
+   "scriptModePublicationName": "Privacy.workflow.setRequestStatus",
+   "scriptModeParams": [
+    {
+     "name": "requestId",
+     "value": "${requestId}"
+    },
+    {
+     "name": "status",
+     "value": "ANSWERED"
+    }
+   ],
+   "scriptModeOutputMappingParams": [
+    {
+     "name": "requestXPath",
+     "value": "requestXPath"
+    },
+    {
+     "name": "taskKind",
+     "value": "taskKind"
+    },
+    {
+     "name": "identified",
+     "value": "identified"
+    }
+   ]
+  },
+  {
+   "nodeId": 7,
+   "kind": "scriptTask",
+   "label": "Mark as refused",
+   "description": "Status REJECTED, decision REFUSED unless one was taken.",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ScriptTaskExecuteScript",
+   "scriptMode": "script",
+   "scriptModePublicationName": "Privacy.workflow.setRequestStatus",
+   "scriptModeParams": [
+    {
+     "name": "requestId",
+     "value": "${requestId}"
+    },
+    {
+     "name": "status",
+     "value": "REJECTED"
+    }
+   ],
+   "scriptModeOutputMappingParams": [
+    {
+     "name": "requestXPath",
+     "value": "requestXPath"
+    },
+    {
+     "name": "taskKind",
+     "value": "taskKind"
+    },
+    {
+     "name": "identified",
+     "value": "identified"
+    }
+   ]
+  },
+  {
+   "nodeId": 8,
+   "kind": "condition",
+   "label": "Erasure?",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+   "conditionLibrary": true,
+   "beanParams": [
+    {
+     "name": "value1",
+     "value": "${taskKind}"
+    },
+    {
+     "name": "value2",
+     "value": "ERASURE"
+    }
+   ]
+  },
+  {
+   "nodeId": 9,
+   "kind": "userTask",
+   "label": "Erase the person",
+   "description": "Check the erasure plan (legal holds, history, systems to notify), run it, then send the answer (or refuse with a reason).",
+   "hiddenInGraphicalView": false,
+   "userTaskVersion": 2,
+   "agentAccess": "allowed",
+   "agentGuidance": "askHuman",
+   "serviceDeclarationKey": "ebx-privacy@Erasure",
+   "profiles": [
+    "RPrivacyOffice"
+   ],
+   "offeredToProfiles": [
+    "RPrivacyOffice"
+   ],
+   "input": {
+    "parameters": [
+     {
+      "name": "service",
+      "value": "ebx-privacy@Erasure"
+     },
+     {
+      "name": "branch",
+      "value": "Privacy"
+     },
+     {
+      "name": "instance",
+      "value": "Privacy"
+     },
+     {
+      "name": "xpath",
+      "value": "${requestXPath}"
+     }
+    ]
+   },
+   "enableReject": true,
+   "enableConfirmationRequest": true,
+   "enableComment": true,
+   "commentStrategyCode": "requiredIfRejected",
+   "customizedAcceptLabel": {
+    "en_US": "Send the answer",
+    "fr_FR": "Envoyer la réponse"
+   },
+   "customizedRejectLabel": {
+    "en_US": "Refuse the request",
+    "fr_FR": "Refuser la demande"
+   },
+   "termination": {
+    "completionStrategy": "allWorkItemsCompleted",
+    "rejectionThreshold": 0
+   }
+  },
+  {
+   "nodeId": 10,
+   "kind": "condition",
+   "label": "Person identified?",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsValueEqualsTo",
+   "conditionLibrary": true,
+   "beanParams": [
+    {
+     "name": "value1",
+     "value": "${identified}"
+    },
+    {
+     "name": "value2",
+     "value": "true"
+    }
+   ]
+  },
+  {
+   "nodeId": 11,
+   "kind": "userTask",
+   "label": "Identify the person",
+   "description": "The automatic search found no one, or was not sure: link the right record(s), or confirm that no data is held.",
+   "hiddenInGraphicalView": false,
+   "userTaskVersion": 2,
+   "agentAccess": "allowed",
+   "agentGuidance": "askHuman",
+   "serviceDeclarationKey": "ebx-privacy@Identify",
+   "profiles": [
+    "RPrivacyOffice"
+   ],
+   "offeredToProfiles": [
+    "RPrivacyOffice"
+   ],
+   "input": {
+    "parameters": [
+     {
+      "name": "service",
+      "value": "ebx-privacy@Identify"
+     },
+     {
+      "name": "branch",
+      "value": "Privacy"
+     },
+     {
+      "name": "instance",
+      "value": "Privacy"
+     },
+     {
+      "name": "xpath",
+      "value": "${requestXPath}"
+     }
+    ]
+   },
+   "enableReject": true,
+   "enableConfirmationRequest": true,
+   "enableComment": true,
+   "commentStrategyCode": "requiredIfRejected",
+   "customizedAcceptLabel": {
+    "en_US": "Identification done",
+    "fr_FR": "Identification faite"
+   },
+   "customizedRejectLabel": {
+    "en_US": "Give up the request",
+    "fr_FR": "Abandonner la demande"
+   },
+   "termination": {
+    "completionStrategy": "allWorkItemsCompleted",
+    "rejectionThreshold": 0
+   }
+  },
+  {
+   "nodeId": 12,
+   "kind": "condition",
+   "label": "Identification done?",
+   "hiddenInGraphicalView": false,
+   "scriptClass": "ebx-root-1.0@com.orchestranetworks.workflow.beans.ConditionIsLastUserTaskAccepted",
+   "conditionLibrary": true
+  }
+ ],
+ "links": [
+  {
+   "fromNodeId": 1,
+   "toNodeId": 10,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 2,
+   "toNodeId": 3,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 2,
+   "toNodeId": 8,
+   "role": "ifFalse"
+  },
+  {
+   "fromNodeId": 3,
+   "toNodeId": 5,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 4,
+   "toNodeId": 5,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 5,
+   "toNodeId": 6,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 5,
+   "toNodeId": 7,
+   "role": "ifFalse"
+  },
+  {
+   "fromNodeId": 8,
+   "toNodeId": 9,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 8,
+   "toNodeId": 4,
+   "role": "ifFalse"
+  },
+  {
+   "fromNodeId": 9,
+   "toNodeId": 5,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 10,
+   "toNodeId": 2,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 10,
+   "toNodeId": 11,
+   "role": "ifFalse"
+  },
+  {
+   "fromNodeId": 11,
+   "toNodeId": 12,
+   "role": "default"
+  },
+  {
+   "fromNodeId": 12,
+   "toNodeId": 1,
+   "role": "ifTrue"
+  },
+  {
+   "fromNodeId": 12,
+   "toNodeId": 7,
+   "role": "ifFalse"
+  }
+ ]
+}

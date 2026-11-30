@@ -1,0 +1,365 @@
+<title>Scénario Privacy ON EBX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column; a sticky cast bar, then the steps as a timeline grouped by chapter, each step tagged with the person who plays it. */
+:root {
+  --bg: #f7f8fc;
+  --paper: #ffffff;
+  --ink: #1b1d33;
+  --muted: #5f6380;
+  --line: #e1e4f0;
+  --accent: #3730a3;
+  --accent-soft: #e9e8fb;
+  --ok: #1f7a4d;
+  --ok-soft: #e4f4ea;
+  --p-admin: #4a4c5e;
+  --p-portal: #b45309;
+  --p-dpo: #3730a3;
+  --p-agent: #0f766e;
+  --p-legal: #be123c;
+  --p-auditor: #6d28d9;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12131f; --paper: #1b1d2c; --ink: #eceefa; --muted: #a7abc6; --line: #2f3247;
+    --accent: #a5b4fc; --accent-soft: #272a4a; --ok: #6fd6a1; --ok-soft: #1d3428;
+    --p-admin: #c0c2d4; --p-portal: #f5b169; --p-dpo: #a5b4fc; --p-agent: #5eead4; --p-legal: #fb7185; --p-auditor: #c4b5fd;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12131f; --paper: #1b1d2c; --ink: #eceefa; --muted: #a7abc6; --line: #2f3247;
+  --accent: #a5b4fc; --accent-soft: #272a4a; --ok: #6fd6a1; --ok-soft: #1d3428;
+  --p-admin: #c0c2d4; --p-portal: #f5b169; --p-dpo: #a5b4fc; --p-agent: #5eead4; --p-legal: #fb7185; --p-auditor: #c4b5fd;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: 980px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 22px; margin-block: 40px 14px; }
+h3 { font-size: 18px; }
+p { margin: 0; }
+.eyebrow { font: 600 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.lede { margin-top: 12px; color: var(--muted); max-width: 68ch; font-size: 17px; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 18px; font-size: 14px; color: var(--muted); }
+.facts b { color: var(--ink); font-weight: 600; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+code { background: var(--accent-soft); color: var(--ink); padding: 1px 6px; border-radius: 4px; word-break: break-word; }
+
+.cast { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 2; background: var(--bg); padding-block: 12px; margin-top: 26px; border-bottom: 1px solid var(--line); }
+.cast-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cast-label { font: 600 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.who { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  border-radius: 999px; padding: 4px 12px 4px 4px; font: 600 14px var(--body); cursor: pointer; }
+.who[aria-pressed="true"] { border-color: var(--c); box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 30%, transparent); }
+.who:focus-visible, .done-box:focus-visible, .reset-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.av { width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: var(--paper); display: grid; place-items: center; font: 700 12px var(--display); flex: none; }
+.who small { font-weight: 400; color: var(--muted); }
+.progress { margin-left: auto; font: 600 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.prep { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.box { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; min-width: 0; }
+.box h3 { font-size: 16px; margin-bottom: 8px; }
+.box ol, .box ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+.blk { display: grid; gap: 4px; min-width: 0; }
+.blk-h { font: 600 11px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.see { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.see li::marker { color: var(--ok); }
+.inp { margin: 0; padding: 8px 12px; list-style: none; display: grid; gap: 6px; background: color-mix(in srgb, var(--accent-soft) 60%, var(--paper)); border-radius: 6px; font-size: 15px; overflow-x: auto; }
+.chapter { margin-top: 34px; }
+.chapter-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+.chapter-head .dur { font: 600 13px var(--mono); color: var(--muted); }
+.chapter-head p { flex-basis: 100%; color: var(--muted); font-size: 15px; }
+.steps { list-style: none; margin: 0; padding: 0; }
+.step { display: grid; grid-template-columns: 52px 1fr; gap: 0 16px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.step[hidden] { display: none; }
+.num { font: 700 26px/1 var(--display); color: var(--c); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.step-body { min-width: 0; display: grid; gap: 8px; }
+.step-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--body); color: var(--c); }
+.tag .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.tag code { background: transparent; color: var(--muted); padding: 0; }
+.step h3 { flex-basis: 100%; }
+.do { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.say { border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 8%, var(--paper)); padding: 8px 12px; border-radius: 0 6px 6px 0; font-size: 15px; }
+.done-box { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font: 600 13px var(--body); color: var(--muted); cursor: pointer;
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; background: var(--paper); }
+.done-box input { accent-color: var(--ok); margin: 0; }
+.step.is-done .step-body > :not(.step-top) { opacity: .5; }
+.step.is-done .done-box { color: var(--ok); border-color: var(--ok); background: var(--ok-soft); }
+
+.reset { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; }
+.reset-btn { font: 600 14px var(--body); background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: 6px; padding: 6px 12px; cursor: pointer; margin-top: 10px; }
+.note { font-size: 14px; color: var(--muted); }
+footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) {
+  .reset { grid-template-columns: 1fr; }
+  .step { grid-template-columns: 34px 1fr; gap: 0 10px; }
+  .num { font-size: 20px; }
+  .progress { flex-basis: 100%; margin-left: 0; }
+}
+@media (prefers-reduced-motion: no-preference) { .step { transition: opacity .2s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Démo ON EBX · protection des données personnelles</p>
+    <h1>Une personne exerce ses droits, dans neuf pays, de la demande à la preuve</h1>
+    <p class="lede">Quarante-cinq minutes. Une demande d'accès arrive du portail client ; EBX retrouve la personne seul, vérifie son identité par un code envoyé à l'adresse connue et compose la réponse. Puis un retrait de consentement qui atteint le marketing en une seconde, un effacement qui garde ce que la loi oblige à garder, une violation de données dans huit pays avec son calendrier de notifications, et le pilotage du DPO.</p>
+    <div class="facts">
+      <span>Instance <b>6.3 RC</b> · <span class="mono">localhost:8080</span></span>
+      <span>Perspective <b>Protection des données</b> (<span class="mono">DataPrivacy</span>)</span>
+      <span>Appels du portail <b class="mono">tools/demo/portal.py</b></span>
+    </div>
+  </header>
+
+  <nav class="cast" aria-label="Intervenants">
+    <div class="cast-row" id="cast">
+      <span class="cast-label">Qui joue</span>
+      <span class="progress" id="progress" aria-live="polite"></span>
+    </div>
+  </nav>
+
+  <h2>Avant la démo</h2>
+  <div class="prep">
+    <div class="box">
+      <h3>Une fois pour toutes</h3>
+      <ol>
+        <li>Créer les rôles et les comptes de démonstration : <code>tools/security/test_users.py</code>. Les mots de passe sont dans <code>tools/security/.test-users.json</code>, jamais affichés.</li>
+        <li>Vérifier que le courtier Kafka local répond sur le port 9082 et que la tâche planifiée <code>privacy|PrivacyMaintenance</code> tourne (Administration → Planificateur).</li>
+        <li>Dans un terminal, depuis le dépôt <code>ebx-privacy</code> : <code>export EBX_AUTHORIZATION='Basic …'</code> (compte administrateur), puis tester <code>tools/demo/portal.py audience</code>.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>Le jour même</h3>
+      <ol>
+        <li>Menu <b>Démonstration → Réinitialiser la démo</b>, en administrateur : tout cocher, <b>Supprimer la sélection</b>.</li>
+        <li><code>tools/demo/prepare.sh</code> (1 min 30) : recrée les cinq jeux de démo. À lancer le jour de la démo : la violation est « découverte il y a dix heures ».</li>
+        <li><b>Démonstration → Scénarios de démo</b> : l'état des jeux doit afficher les clients internationaux, les dossiers KYC, la violation, les systèmes externes et l'entrée en relation.</li>
+        <li>Une fenêtre privée par compte (<code>privacy.dpo</code>, <code>privacy.legal</code>, <code>privacy.agent</code>, <code>privacy.auditor</code>) : un navigateur ne garde qu'une session EBX.</li>
+        <li>Langue : chaque session affiche le registre, les listes, les libellés de fiche et les rapports dans sa langue (français, sinon anglais). Pour une démo en anglais, mettre les comptes en anglais (préférences de l'utilisateur). Les articles du RGPD et de la LPD suisse existent dans les deux langues, le UK GDPR en anglais seulement.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="timeline"></div>
+
+  <section class="reset" aria-labelledby="reset-title">
+    <div class="box">
+      <h3 id="reset-title">Remettre la démo à zéro</h3>
+      <p>Menu <b>Démonstration → Réinitialiser la démo</b>, en administrateur. Le service liste ce que la démo a laissé, groupe par groupe :</p>
+      <ul style="margin-top:8px">
+        <li>les demandes envoyées par le portail pendant la présentation (canal « portal »), avec leurs workflows, contrôles d'identité et exécutions ;</li>
+        <li>les clients internationaux, les dossiers KYC, la violation, les demandes des systèmes externes et les clients de l'entrée en relation ;</li>
+        <li>pour chacun, les personnes du registre avec leurs consentements, gels et références, et les fiches des domaines.</li>
+      </ul>
+      <p style="margin-top:8px">On coche, on supprime : les workflows sont terminés d'abord. Puis <code>tools/demo/prepare.sh</code> recrée les jeux de démo.</p>
+    </div>
+    <div class="box">
+      <h3>Ce qu'il ne fait pas</h3>
+      <p class="note">Les messages déjà publiés sur Kafka restent sur leurs topics, et un effacement exécuté a réécrit l'historique de la fiche : la fiche est supprimée puis recréée, l'historique effacé ne revient pas.</p>
+      <button type="button" class="reset-btn" id="clear">Décocher toutes les étapes</button>
+    </div>
+  </section>
+
+  <footer>Guide de démonstration complet : <span class="mono">docs/DEMO.md</span> du dépôt ebx-privacy (en anglais), et le document « ON EBX Privacy — guide de démonstration ». Les numéros de demande et de client changent à chaque préparation : prendre ceux que donne la réponse précédente.</footer>
+</div>
+
+<script>
+(function () {
+  var CAST = {
+    admin: { name: 'Présentateur', role: 'administrateur', login: 'admin', c: 'var(--p-admin)' },
+    portal: { name: 'Portail', role: 'canal client, terminal', login: 'privacy.intake', c: 'var(--p-portal)' },
+    dpo: { name: 'Delphine', role: 'bureau du DPO', login: 'privacy.dpo', c: 'var(--p-dpo)' },
+    agent: { name: 'Sami', role: 'service client', login: 'privacy.agent', c: 'var(--p-agent)' },
+    legal: { name: 'Léa', role: 'juriste', login: 'privacy.legal', c: 'var(--p-legal)' },
+    auditor: { name: 'Marc', role: 'auditeur', login: 'privacy.auditor', c: 'var(--p-auditor)' }
+  };
+  var CHAPTERS = [
+    { title: '1. Une demande d\'accès, du portail à la réponse', dur: '12 min', intro: 'La demande arrive d\'un canal, la personne est retrouvée seule dans les domaines, son identité est vérifiée avant toute réponse.', steps: [
+      { who: 'portal', title: 'Le portail envoie la demande', do: [
+        'Terminal : <code>tools/demo/portal.py access Sankey Danielle danielle.sankey@example.com</code>'],
+        see: [
+        '<b>201</b> et le numéro de la demande ; échéance un mois après la réception (RGPD, cliente en France).',
+        'Identification <b>AUTO</b> : « Rattachée automatiquement : BTOC_CUSTOMERS 12 (e-mail, nom, prénom) » ; un seul candidat, certain.',
+        'Le workflow <code>PrivacyRequest</code> est lancé.'],
+        say: 'Le portail ne connaît pas nos référentiels : il envoie ce que la cliente a tapé. EBX cherche dans chaque domaine enregistré et rattache seul quand il n\'y a aucun doute.' },
+      { who: 'dpo', title: 'Ce que voit le bureau du DPO', do: [
+        'Perspective <b>Protection des données</b> → <b>Demandes</b> → la demande la plus récente (canal « portal »).',
+        'Montrer l\'en-tête, l\'échéance et la check-list <b>Avant de répondre</b>.',
+        'Onglet <b>Suivi</b> → <b>Ouvrir la tâche</b> « Put together the access dossier » (libellé de l\'étape du workflow) : elle ouvre le <b>Dossier d\'accès</b>.'],
+        see: [
+        'Check-list : « Personne identifiée » cochée, « Identité vérifiée » non cochée.',
+        'Dossier d\'accès : toutes les données de la cliente, finalités, destinataires et transferts, mais un bandeau orange « Identité du demandeur non vérifiée » et <b>pas de bouton Enregistrer dans la réponse</b>.'],
+        say: 'Retrouver la bonne personne ne suffit pas : avant de lui envoyer ses données, il faut être sûr que c\'est bien elle qui demande.' },
+      { who: 'portal', title: 'Un code à l\'adresse connue', do: [
+        '<code>tools/demo/portal.py challenge &lt;n°&gt;</code> (le numéro de la demande).',
+        '<code>tools/demo/portal.py code &lt;n°&gt;</code> : le message tel que l\'outil d\'envoi de courriels le reçoit sur Kafka.'],
+        see: [
+        '<code>"status": "SENT"</code>, <code>"sentTo": "d***@example.com"</code>, une expiration dans 30 minutes.',
+        'Sur le topic <code>privacy.identity.codes</code> : l\'adresse complète, le code à six chiffres, la langue <code>fr</code>.'],
+        say: 'Le code part vers l\'adresse de la fiche client, jamais vers celle tapée dans la demande : un imposteur qui donne sa propre adresse ne reçoit rien. EBX ne garde du code qu\'une empreinte, cachée à tous les rôles.' },
+      { who: 'portal', title: 'La cliente saisit le code', do: [
+        '<code>tools/demo/portal.py verify &lt;n°&gt; 000000</code> (un mauvais code).',
+        '<code>tools/demo/portal.py verify &lt;n°&gt; &lt;code&gt;</code> (le bon, lu à l\'étape précédente).'],
+        see: [ 'Mauvais code : <code>"verified": false</code>, <code>"attemptsLeft": 4</code>. Au cinquième, le code est bloqué.', 'Bon code : <code>"verified": true</code>, <code>"status": "VERIFIED"</code>.' ] },
+      { who: 'dpo', title: 'Répondre', do: [
+        'Recharger la demande : champs <b>Identité vérifiée le</b> et <b>Identité vérifiée comment</b>, onglet <b>Contrôles d\'identité</b>.',
+        'Onglet Suivi → Ouvrir la tâche → <b>Enregistrer dans la réponse</b>, puis accepter la tâche.'],
+        see: [
+        '« Code envoyé par e-mail à d***@example.com (adresse du domaine BTOC_CUSTOMERS), contrôle n » ; onglet Contrôles d\'identité : statut VERIFIED.',
+        'La check-list est complète ; la réponse à la personne contient le dossier.'],
+        say: 'Une personne relit toujours la réponse avant l\'envoi. Au guichet, le service client peut confirmer une pièce d\'identité à la place du code (contrat <code>identity.confirm</code>) : qui l\'a fait et comment restent sur la demande.' },
+      { who: 'dpo', title: 'La même demande dans neuf pays', do: [
+        'Demandes → filtrer le canal <code>TEST-INTL</code> : une demande d\'accès par client international.',
+        'Ouvrir celle de <b>Lukas Meier</b> (Suisse), puis celle d\'<b>Ana Souza</b> (Brésil) → Actions → <b>Dossier d\'accès</b>.'],
+        see: [
+        'Échéances différentes pour la même demande : Corée 10 jours, Brésil 15, Suisse 30, France et Royaume-Uni un mois, Californie 45.',
+        'Le dossier de Lukas Meier est en allemand et nomme le PFPDT ; celui d\'Ana Souza en portugais et nomme l\'ANPD.'],
+        say: 'Les délais, les autorités et les garanties de transfert sont des données de référence, pas du code : le DPO les ajuste sans développement.' } ] },
+    { title: '2. Consentements et diffusion marketing', dur: '8 min', intro: 'Un retrait de consentement atteint le marketing dans la seconde, et aucune campagne ne part vers quelqu\'un qui ne doit pas la recevoir.', steps: [
+      { who: 'dpo', title: 'Les consentements et leur preuve', do: [ 'Personnes et consentements → <b>Consentements</b> : les quatre clients « Lot5Demo ».' ],
+        see: [ 'Alice : accordé ; Bruno : refusé ; Chloé : retiré ; David : accordé, mais son traitement est limité. Chacun avec la version du texte accepté (1), le canal et la date.' ] },
+      { who: 'portal', title: 'Qui peut recevoir la lettre d\'information', do: [ '<code>tools/demo/portal.py audience</code>' ],
+        see: [
+        '4 clients sur 468 : Alice Lot5Demo, Emily Johnson, Jacob Lee, et le second client KYC.',
+        'Exclus avec leur raison : Bruno (refusé), Chloé (retiré), David (limitation), deux personnes anonymisées.'],
+        say: 'Emily et Jacob vivent en Californie : régime d\'opposition (opt-out), ils reçoivent tant qu\'ils n\'ont pas dit non. En Europe, il faut un oui.' },
+      { who: 'portal', title: 'Alice se désabonne', do: [
+        '<code>tools/demo/portal.py unsubscribe alice.lot5demo@example.org</code> (le lien de désabonnement d\'un message).',
+        '<code>tools/demo/portal.py consent alice.lot5demo@example.org</code> : le message publié pour les systèmes marketing.'],
+        see: [
+        '<code>"status": "WITHDRAWN"</code>, <code>"changed": true</code>, publication <b>OK</b> par le flux « Privacy: consent decisions -> Kafka ».',
+        'Sur <code>privacy.consent</code> : la clé est le numéro client du domaine B2C, pas un identifiant interne.'] },
+      { who: 'portal', title: 'La campagne part, sans Alice', do: [ '<code>tools/demo/portal.py audience</code>', '<code>tools/demo/portal.py publish</code>' ],
+        see: [ 'Plus que 3 clients autorisés ; <code>publish</code> en envoie 3 sur <code>marketing.newsletter</code>, 0 erreur.' ],
+        say: 'Le flux marketing (Connectors) ne sait rien du consentement : c\'est ebx-privacy qui décide qui part, selon la réglementation de chaque personne.' },
+      { who: 'portal', title: 'Californie : ne pas vendre ni partager', do: [ '<code>tools/demo/portal.py audience 28</code> (partage avec des partenaires publicitaires).' ],
+        see: [
+        'Personne n\'est autorisé. Emily Johnson et Jacob Lee sont exclus (refusé) : Emily par le signal <b>Global Privacy Control</b> de son navigateur, Jacob par une demande « Do Not Sell ».',
+        'Dans Consentements, Jacob a aussi refusé les offres géolocalisées (demande « Limiter l\'usage de mes données sensibles »).'] } ] },
+    { title: '3. Effacer, sauf ce que la loi oblige à garder', dur: '10 min', intro: 'L\'effacement atteint l\'historique d\'EBX, respecte les gels légaux et se poursuit dans les systèmes externes.', steps: [
+      { who: 'dpo', title: 'Ce qui est arrivé à Alice Kycdemo', do: [
+        'Demandes → les deux demandes d\'effacement du canal <code>TEST-KYC</code> ; onglet <b>Exécution par système</b>, puis la réponse à la personne.'],
+        see: [
+        'Première demande : décision <b>Partielle</b>. La fiche B2C est effacée, historique compris ; le dossier KYC et la pièce d\'identité restent, sous gel LCB-FT (5 ans après la fin de la relation) ; la réponse cite le gel.',
+        'Seconde demande, ouverte par la maintenance planifiée à la fin du gel : décision <b>Totale</b>.'] },
+      { who: 'portal', title: 'Un client demande l\'effacement', do: [
+        '<code>tools/demo/portal.py erase Shilkin "Grigory Vladimirovich" grigoryvladimirovich.shilkin.kyc@example.org</code>'],
+        see: [ 'Identification AUTO : « BTOC_CUSTOMERS … (e-mail, nom, prénom) ; KYC_FILES … (nom, prénom, déjà rattaché à la même personne) ».' ],
+        say: 'Le dossier KYC ne contient pas d\'e-mail, mais le registre sait qu\'il appartient à la même personne : EBX retrouve les deux.' },
+      { who: 'dpo', title: 'Le plan, puis l\'effacement', do: [
+        'Demandes → cette demande → Actions → <b>Effacement</b> : lire le plan.',
+        '<b>Effacer</b> → confirmer.'],
+        see: [
+        'Le gel « AML_KYC · Code monétaire et financier, art. L561-12 · domaine KYC_FILES seulement » ; les tables KYC en orange, « conservé (gel légal) ».',
+        'Côté B2C, une règle par champ : nom et prénom vidés, date de naissance réduite à l\'année, e-mail et téléphone remplacés par un jeton, titulaire masqué, IBAN vidé.',
+        'Une note sur les instantanés : ce ne sont pas de l\'historique, ils ne sont pas réécrits.',
+        'Après l\'effacement : décision <b>Partielle</b>, réponse rédigée citant le gel.'] },
+      { who: 'dpo', title: 'Les systèmes hors d\'EBX', do: [ 'Demandes → la demande du canal <code>TEST-LOT6-…</code> → Actions → <b>Effacement</b> : le suivi par système en tête.' ],
+        see: [ 'Salesforce (Kafka) : fait, accusé reçu ; entrepôt de données (REST) : fait ; archives papier (manuel) : fait ; LegacyERP : envoyé, en attente.' ],
+        say: 'Quel que soit le canal, un ordre « fait » marque la référence de la personne anonymisée dans ce système : on sait où elle a été effacée, et où on l\'attend encore.' } ] },
+    { title: '4. Une violation de données dans huit pays', dur: '8 min', intro: 'Le DPO saisit les personnes touchées par pays ; EBX dit qui notifier, avant quand, et ce qui est déjà en retard.', steps: [
+      { who: 'legal', title: 'Le calendrier de notification', do: [
+        'Gels légaux et violations → <b>Violations de données</b> → « Accès non autorisé à l\'outil d\'e-mailing » : onglet du périmètre.',
+        'Actions → <b>Calendrier de notification</b>.'],
+        see: [
+        'Huit pays, 22 990 personnes, découverte il y a dix heures, risque « risque ».',
+        'Chine (PIPL, CAC) : immédiatement, <b>déjà en retard</b> ; RGPD (CNIL, France et Allemagne) 72 h ; Corée (PIPA) 72 h ; Royaume-Uni 72 h ; Brésil (ANPD) 3 jours ouvrés ; Californie (Attorney General, plus de 500 résidents) sans délai fixe ; Suisse : non requise tant que le risque n\'est pas élevé.'] },
+      { who: 'legal', title: 'Le risque devient élevé', do: [ 'Fermer le calendrier ; dans la fiche de la violation, risque <b>Risque élevé</b>, enregistrer.', 'Actions → Calendrier de notification → <b>Calculer le calendrier</b>.' ],
+        see: [ 'La Suisse passe « à notifier » ; informer les personnes devient obligatoire en Europe. Les notifications existantes sont mises à jour, sans doublon.' ] },
+      { who: 'legal', title: 'Notifier, à temps ou en retard', do: [
+        'Onglet des notifications → Royaume-Uni : date de notification maintenant, référence <code>ICO-IR-2026-55187</code>, enregistrer.',
+        'Chine : date de notification maintenant, <b>sans motif</b>, enregistrer ; puis ajouter le motif.'],
+        input: [ 'Motif du retard : <code>Résidents chinois identifiés dans l\'extrait 9 h après la découverte ; notification faite dès l\'identification.</code>' ],
+        see: [ 'Royaume-Uni : <b>Notifiée</b>.', 'Chine sans motif : enregistrement refusé, « Notification faite après l\'échéance : indiquer les motifs du retard (RGPD art. 33, paragraphe 1) ». Avec le motif : <b>Notifiée en retard</b>.' ],
+        say: 'Les règles de chaque pays (délai, seuil, niveau de risque) sont des données de référence que le DPO change sans développement.' },
+      { who: 'auditor', title: 'L\'auditeur lit, ne change rien', do: [ 'Se connecter en <code>privacy.auditor</code> : ouvrir la même violation et son calendrier.' ],
+        see: [ 'Le calendrier s\'affiche, sans bouton « Calculer le calendrier » ; les fiches sont en lecture seule.' ] },
+      { who: 'agent', title: 'Le service client ne voit pas les violations', do: [ 'Se connecter en <code>privacy.agent</code> : ouvrir le menu Gels légaux et violations.' ],
+        see: [ 'Les tables des violations ne s\'affichent pas ; les demandes, elles, sont modifiables.' ],
+        say: 'Cinq rôles : bureau du DPO, juriste, service client, auditeur, compte technique d\'un canal. Chacun est vérifié sur les données et sur chaque action.' } ] },
+    { title: '5. Le pilotage', dur: '5 min', intro: 'Le DPO voit d\'un coup d\'œil ce qui attend, et sort le registre des traitements à tout moment.', steps: [
+      { who: 'dpo', title: 'Tableau de bord et registre', do: [
+        'Pilotage → <b>Tableau de bord</b> (l\'entrée par défaut de la perspective).',
+        'Pilotage → <b>Registre des traitements (art. 30)</b>.'],
+        see: [
+        'Demandes ouvertes, en retard, à échéance sous 7 jours, répondues à temps, délai moyen ; notifications de violation en retard ; gels actifs ; transferts sans garantie (PIPL, pour le client qui vit en Chine).',
+        'Une fiche par activité : finalités, bases légales, durées de conservation, catégories, et la garantie de chaque transfert sous chaque réglementation.'] },
+      { who: 'admin', title: 'Ce qui tourne seul, et la fin de la démo', do: [
+        'Administration → Planificateur : la tâche <code>privacy|PrivacyMaintenance</code>, chaque heure.',
+        'Fin de démo : <b>Démonstration → Réinitialiser la démo</b>, tout cocher, Supprimer la sélection ; puis <code>tools/demo/prepare.sh</code>.'],
+        say: 'Chaque heure : ordres d\'effacement envoyés et accusés lus, notifications marquées en retard, gels arrivés à terme (demande de suite), identité des demandeurs purgée des demandes closes depuis 60 mois. Tout ce que montrent ces écrans est aussi offert par le contrat d\'appel (29 opérations), utilisable par n\'importe quel domaine.' } ] }
+  ];
+
+  var STORE = 'privacy-scenario-done-fr-v1';
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { done = {}; }
+  var save = function () { try { localStorage.setItem(STORE, JSON.stringify(done)); } catch (e) {} };
+  var filter = null;
+  var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+
+  var cast = document.getElementById('cast'), progress = document.getElementById('progress');
+  Object.keys(CAST).forEach(function (k) {
+    var p = CAST[k], b = document.createElement('button');
+    b.type = 'button'; b.className = 'who'; b.id = 'who-' + k; b.style.setProperty('--c', p.c);
+    b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="av">' + esc(p.name.charAt(0)) + '</span>' + esc(p.name) + ' <small>' + esc(p.role) + '</small>';
+    b.title = 'Ne montrer que les étapes de ' + p.name + ' (' + p.login + ')';
+    b.addEventListener('click', function () { filter = filter === k ? null : k; render(); });
+    cast.insertBefore(b, progress);
+  });
+
+  var total = 0, tl = document.getElementById('timeline'), n = 0;
+  CHAPTERS.forEach(function (ch) {
+    var sec = document.createElement('section'); sec.className = 'chapter';
+    sec.innerHTML = '<div class="chapter-head"><h2 style="margin:0">' + esc(ch.title) + '</h2><span class="dur">' + esc(ch.dur) + '</span><p>' + esc(ch.intro) + '</p></div>';
+    var ol = document.createElement('ol'); ol.className = 'steps';
+    ch.steps.forEach(function (s) {
+      n++; total++;
+      var p = CAST[s.who], li = document.createElement('li');
+      li.className = 'step'; li.dataset.who = s.who; li.dataset.n = n; li.style.setProperty('--c', p.c);
+      li.innerHTML = '<span class="num">' + n + '</span><div class="step-body"><div class="step-top"><span class="tag"><span class="dot"></span>' + esc(p.name)
+        + ' · ' + esc(p.role) + ' <code>' + esc(p.login) + '</code></span><label class="done-box"><input type="checkbox" id="done-' + n + '"> Fait</label>'
+        + '<h3>' + esc(s.title) + '</h3></div>'
+        + '<div class="blk"><span class="blk-h">Où et quoi faire</span><ul class="do">' + s.do.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul></div>'
+        + (s.input ? '<div class="blk"><span class="blk-h">À saisir</span><ul class="inp">' + s.input.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul></div>' : '')
+        + (s.see ? '<div class="blk"><span class="blk-h">Ce qu\'on doit voir</span><ul class="see">' + s.see.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul></div>' : '')
+        + (s.say ? '<p class="say"><b>À dire :</b> ' + s.say + '</p>' : '') + '</div>';
+      ol.appendChild(li);
+    });
+    sec.appendChild(ol); tl.appendChild(sec);
+  });
+
+  tl.addEventListener('change', function (e) {
+    var m = e.target.id && e.target.id.match(/^done-(\d+)$/); if (!m) return;
+    if (e.target.checked) done[m[1]] = true; else delete done[m[1]];
+    save(); render();
+  });
+  document.getElementById('clear').addEventListener('click', function () { done = {}; save(); render(); });
+
+  function render() {
+    var count = 0;
+    document.querySelectorAll('.step').forEach(function (li) {
+      var isDone = !!done[li.dataset.n];
+      if (isDone) count++;
+      li.classList.toggle('is-done', isDone);
+      li.querySelector('input').checked = isDone;
+      li.hidden = !!filter && li.dataset.who !== filter;
+    });
+    document.querySelectorAll('.chapter').forEach(function (sec) { sec.hidden = !sec.querySelector('.step:not([hidden])'); });
+    Object.keys(CAST).forEach(function (k) { document.getElementById('who-' + k).setAttribute('aria-pressed', String(filter === k)); });
+    progress.textContent = count + ' / ' + total + ' étapes faites';
+  }
+  render();
+})();
+</script>

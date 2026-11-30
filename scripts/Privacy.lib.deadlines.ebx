@@ -1,0 +1,103 @@
+// Privacy.lib.deadlines — due dates of a data subject request, from the rights of each applicable regulation.
+// Used by the triggers of /root/DataSubjectRequest (PrivacyGovernance). A request takes the SHORTEST deadline of its regulations.
+uses core.data as db;
+uses core.date as dte;
+uses core.datetime as dtm;
+uses core.math as math;
+references model "PrivacyGovernance" as m;
+
+/**
+ * Day of the week, 0 = Monday … 6 = Sunday.
+ * @param value the date
+ * @return 0 to 6
+ */
+export function weekday(value: date): decimal
+begin
+  const n := dte.days(d(2024-01-01), value);   // 2024-01-01 was a Monday
+  return n - 7 * math.floor(n / 7);
+end
+
+/**
+ * Adds a deadline to a date. Units: DAYS, MONTHS, BUSINESS_DAYS (Saturdays and Sundays skipped; public holidays are
+ * not known here). Answers null for UNSPECIFIED or a missing value: such a right has no legal deadline.
+ * @param start the date the deadline runs from
+ * @param amount the number of units
+ * @param unit DAYS, BUSINESS_DAYS, MONTHS or UNSPECIFIED
+ * @return the due date, or null
+ */
+export function addPeriod(start: date, amount: decimal, unit: string): date
+begin
+  if isNull(start) or isNull(amount) or isNull(unit) then return null;
+  if unit = 'DAYS' then return dte.addDays(start, amount);
+  if unit = 'MONTHS' then return dte.addMonths(start, amount);
+  if unit = 'BUSINESS_DAYS' then
+  begin
+    var current := start;
+    var left := amount;
+    while left > 0 do
+    begin
+      current := dte.addDays(current, 1);
+      if weekday(current) < 5 then left := left - 1;
+    end
+    return current;
+  end
+  return null;
+end
+
+/**
+ * Due date of a request: for each of its regulations, the right of its type gives a deadline that runs from the
+ * receipt, or from the identity check when that regulation says so (UK GDPR art. 12A), plus the days the clock was
+ * paused when the right allows it. The shortest wins. With the extension, each regulation's extension is added.
+ * @param rec the request
+ * @param ds the dataset holding the reference tables
+ * @param withExtension true for the extended due date
+ * @return the due date, or null when no regulation sets a deadline for that right
+ */
+export function dueDate(rec: m.DataSubjectRequest, ds: dataset, withExtension: boolean): date
+begin
+  if isNull(rec.receivedAt) or isNull(rec.requestType) then return null;
+  const received := dte.fromDatetime(rec.receivedAt);
+  var best: date := null;
+  for regulation in rec.regulations do
+  begin
+    var q := db.createQuery('select r.deadlineValue as v, r.deadlineUnit as u, r.clockStart as s, r.clockCanBePaused as p, '
+      | 'r.extensionValue as ev, r.extensionUnit as eu from p."RegulationRight" r '
+      | 'where r.regulation.code = ? and r.rightType = ?');
+    db.addDataset(q, 'p', ds);
+    db.setParameter(q, 0i, regulation.code);
+    db.setParameter(q, 1i, rec.requestType);
+    const t := db.fetchFirst(q);
+    if isNotNull(t) then
+    begin
+      var start := received;
+      const clock := db.field<string>(t, 's');
+      if (clock = 'IDENTITY_VERIFIED' or clock = 'LATEST_OF_RECEIPT_IDENTITY_FEE') and isNotNull(rec.identityVerifiedAt) then
+      begin
+        const verified := dte.fromDatetime(rec.identityVerifiedAt);
+        if dte.days(start, verified) > 0 then start := verified;
+      end
+      var due := addPeriod(start, db.field<decimal>(t, 'v'), db.field<string>(t, 'u'));
+      if isNotNull(due) and withExtension then
+        due := addPeriod(due, db.field<decimal>(t, 'ev'), db.field<string>(t, 'eu'));
+      const pausable := db.field<boolean>(t, 'p');
+      if isNotNull(due) and isNotNull(pausable) and pausable then
+      begin
+        for pause in rec.pauses do
+        begin
+          if isNotNull(pause.pausedFrom) then
+          begin
+            var until := dtm.now();
+            if isNotNull(pause.pausedTo) then until := pause.pausedTo;
+            due := dte.addDays(due, math.ceil(dtm.seconds(pause.pausedFrom, until) / 86400));
+          end
+        end
+      end
+      if isNotNull(due) then
+      begin
+        if isNull(best) then best := due;
+        else if dte.days(due, best) > 0 then best := due;
+      end
+    end
+  end
+  return best;
+end

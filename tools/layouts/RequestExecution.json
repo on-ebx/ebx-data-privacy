@@ -1,0 +1,228 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Exécution de demande",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/RequestExecution",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Execution",
+    "fr-FR": "Exécution"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "hero",
+        "id": "hero",
+        "title": "/action",
+        "sub": [
+         "/system",
+         "/externalKey"
+        ],
+        "chips": [
+         "/request"
+        ],
+        "status": "/status"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_e",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/status",
+          "w": "badgeMap",
+          "colors": {
+           "TO_SEND": "warn",
+           "SENT": "info",
+           "IN_PROGRESS": "accent",
+           "DONE": "ok",
+           "BLOCKED_BY_HOLD": "muted",
+           "FAILED": "bad"
+          }
+         },
+         {
+          "p": "/sentAt",
+          "w": "relativeDate"
+         },
+         {
+          "p": "/acknowledgedAt",
+          "w": "relativeDate"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "linked",
+        "id": "req",
+        "title": {
+         "en-US": "Request",
+         "fr-FR": "Demande"
+        },
+        "fk": "/request",
+        "fields": [
+         "/requestType",
+         "/subject",
+         "/status",
+         "/decision"
+        ],
+        "open": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_e",
+        "title": {
+         "en-US": "Execution",
+         "fr-FR": "Exécution"
+        },
+        "fields": [
+         {
+          "p": "/request",
+          "w": "nocreate"
+         },
+         {
+          "p": "/action",
+          "w": "radio"
+         },
+         {
+          "p": "/status",
+          "w": "radio"
+         },
+         {
+          "p": "/message",
+          "w": "area",
+          "wide": true
+         },
+         {
+          "p": "/executedAt"
+         },
+         {
+          "p": "/recordsTouched"
+         },
+         {
+          "p": "/historyRows"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_x",
+        "title": {
+         "en-US": "Order to an external system",
+         "fr-FR": "Ordre à un système externe"
+        },
+        "fields": [
+         {
+          "p": "/systemReference",
+          "w": "nocreate"
+         },
+         {
+          "p": "/system",
+          "ro": true
+         },
+         {
+          "p": "/objectName",
+          "ro": true
+         },
+         {
+          "p": "/externalKey",
+          "ro": true
+         },
+         {
+          "p": "/attempts",
+          "ro": true
+         },
+         {
+          "p": "/sentAt",
+          "ro": true
+         },
+         {
+          "p": "/acknowledgedAt"
+         }
+        ],
+        "note": {
+         "en-US": "For a manual system: set the status to DONE once the erasure is done; the reference in the system follows.",
+         "fr-FR": "Pour un système manuel : passez le statut à « Faite » une fois l'effacement fait ; la référence dans le système suit."
+        }
+       }
+      ]
+     ],
+     "section": {
+      "on": true,
+      "title": {
+       "en-US": "Order to an external system",
+       "fr-FR": "Ordre à un système externe"
+      },
+      "collapsed": false
+     }
+    }
+   ]
+  }
+ ]
+}

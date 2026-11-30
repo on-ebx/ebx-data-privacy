@@ -1,0 +1,195 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Domaine enregistré",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/RegisteredDomain",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Domain",
+    "fr-FR": "Domaine"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 2,
+     "ratio": "11",
+     "blocks": [
+      [
+       {
+        "type": "facts",
+        "id": "facts",
+        "title": {
+         "en-US": "At a glance",
+         "fr-FR": "En un coup d'œil"
+        },
+        "items": [
+         "/active",
+         "/subjectTable"
+        ],
+        "count": "/tables"
+       }
+      ],
+      [
+       {
+        "type": "recordInfo",
+        "id": "info",
+        "title": {
+         "en-US": "Record",
+         "fr-FR": "Enregistrement"
+        },
+        "style": "grid",
+        "relative": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_dom",
+        "title": {
+         "en-US": "Domain",
+         "fr-FR": "Domaine"
+        },
+        "fields": [
+         {
+          "p": "/code"
+         },
+         {
+          "p": "/label"
+         },
+         {
+          "p": "/active",
+          "w": "yesno"
+         },
+         {
+          "p": "/defaultCategory"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_where",
+        "title": {
+         "en-US": "Where the data lives",
+         "fr-FR": "Où sont les données"
+        },
+        "fields": [
+         {
+          "p": "/dataspace"
+         },
+         {
+          "p": "/dataset"
+         },
+         {
+          "p": "/dataModel",
+          "w": "mono"
+         },
+         {
+          "p": "/subjectTable",
+          "w": "mono"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_paths",
+        "title": {
+         "en-US": "Fields read for retention",
+         "fr-FR": "Champs lus pour la conservation"
+        },
+        "fields": [
+         {
+          "p": "/residenceCountryPath",
+          "w": "mono"
+         },
+         {
+          "p": "/relationEndPath",
+          "w": "mono"
+         },
+         {
+          "p": "/lastContactPath",
+          "w": "mono"
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tables",
+   "label": {
+    "en-US": "Registered tables",
+    "fr-FR": "Tables enregistrées"
+   },
+   "count": [
+    "/tables"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_tables",
+        "a": "/tables",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

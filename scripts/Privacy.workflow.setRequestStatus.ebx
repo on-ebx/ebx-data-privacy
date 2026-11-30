@@ -1,0 +1,36 @@
+// ebx-privacy - workflow PrivacyRequest: sets the status of a data subject request (IN_PROGRESS when the instruction
+// starts, ANSWERED with the answer date, REJECTED with decision REFUSED when none was taken), and outputs the request's
+// XPath for the user task and the kind of that task (DOSSIER for an access or portability request, ERASURE for an erasure request, RECORD otherwise),
+// and whether the person is identified (else the request stays IDENTITY_PENDING and the workflow asks a person). The request lives in the Privacy dataset; the due-date triggers recompute on the save.
+uses core.data as db;
+uses core.datetime as dtm;
+references model "PrivacyGovernance" as m;
+
+export procedure executeScriptTask()
+begin
+  const id := _ebx.parameters.requestId;
+  const status := _ebx.parameters.status;
+  const ds := db.findDataspace('Privacy');
+  const requests := db.findTable<m.DataSubjectRequest>(db.findDataset(ds, 'Privacy'));
+  const xp := '/root/DataSubjectRequest[./id=' | id | ']';
+  ref kind := 'RECORD';
+  ref identified := 'false';
+  execute transaction tr on ds as system
+  begin
+    var r := db.lookupRecordByFullXPathForUpdate(tr, requests, xp);
+    if r.requestType = 'ACCESS' or r.requestType = 'PORTABILITY' then kind := 'DOSSIER';
+    if r.requestType = 'ERASURE' then kind := 'ERASURE';
+    // identified: a person is linked, or someone confirmed that nothing is held (CONFIRMED without a person)
+    if isNotNull(r.subject) or r.identificationStatus = 'AUTO' or r.identificationStatus = 'CONFIRMED' then identified := 'true';
+    if isNotNull(status) and status <> '' and not (status = 'IN_PROGRESS' and identified = 'false') then
+    begin
+      r.status := status;
+      if status = 'ANSWERED' and isNull(r.respondedAt) then r.respondedAt := dtm.now();
+      if status = 'REJECTED' and isNull(r.decision) then r.decision := 'REFUSED';
+      db.saveRecord(r);
+    end
+  end
+  _ebx.parameters.requestXPath := xp;
+  _ebx.parameters.taskKind := kind;
+  _ebx.parameters.identified := identified;
+end

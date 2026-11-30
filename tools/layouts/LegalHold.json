@@ -1,0 +1,196 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Gel légal",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/LegalHold",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Legal hold",
+    "fr-FR": "Gel légal"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_h",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/status",
+          "w": "badgeMap",
+          "colors": {
+           "ACTIVE": "warn",
+           "ENDED": "muted",
+           "RELEASED": "ok"
+          }
+         },
+         {
+          "p": "/endDate",
+          "w": "relativeDate",
+          "warnDays": 60
+         },
+         {
+          "p": "/categories",
+          "w": "tags"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 2,
+     "ratio": "11",
+     "blocks": [
+      [
+       {
+        "type": "validity",
+        "id": "val_period",
+        "title": {
+         "en-US": "Period",
+         "fr-FR": "Période"
+        },
+        "from": "/startDate",
+        "to": "/endDate",
+        "warnDays": 60
+       }
+      ],
+      [
+       {
+        "type": "linked",
+        "id": "person",
+        "title": {
+         "en-US": "Person",
+         "fr-FR": "Personne"
+        },
+        "fk": "/subject",
+        "fields": [
+         "/goldenKey",
+         "/status",
+         "/relationEnd"
+        ],
+        "open": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_h",
+        "title": {
+         "en-US": "Legal hold",
+         "fr-FR": "Gel légal"
+        },
+        "fields": [
+         {
+          "p": "/subject",
+          "w": "nocreate"
+         },
+         {
+          "p": "/reason",
+          "w": "radio"
+         },
+         {
+          "p": "/country"
+         },
+         {
+          "p": "/legalReference"
+         },
+         {
+          "p": "/categories"
+         },
+         {
+          "p": "/originDomain",
+          "w": "nocreate"
+         },
+         {
+          "p": "/appliesTo",
+          "w": "radio"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_d",
+        "title": {
+         "en-US": "Duration",
+         "fr-FR": "Durée"
+        },
+        "fields": [
+         {
+          "p": "/startDate"
+         },
+         {
+          "p": "/durationMonths"
+         },
+         {
+          "p": "/endDate"
+         },
+         {
+          "p": "/status",
+          "w": "radio"
+         }
+        ],
+        "note": {
+         "en-US": "While a hold is ACTIVE, the categories it keeps are not erased.",
+         "fr-FR": "Tant qu'un gel est ACTIVE, les catégories qu'il conserve ne sont pas effacées."
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

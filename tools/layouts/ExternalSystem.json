@@ -1,0 +1,138 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Système externe",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/ExternalSystem",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "System",
+    "fr-FR": "Système"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "g_s",
+        "title": {
+         "en-US": "Summary",
+         "fr-FR": "Synthèse"
+        },
+        "fields": [
+         {
+          "p": "/channel",
+          "w": "badgeMap",
+          "colors": {
+           "KAFKA": "info",
+           "REST": "accent",
+           "MANUAL": "warn"
+          }
+         },
+         {
+          "p": "/active",
+          "w": "boolIcon"
+         }
+        ],
+        "ro": true,
+        "hideCreate": true,
+        "tone": "info"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_s",
+        "title": {
+         "en-US": "External system",
+         "fr-FR": "Système externe"
+        },
+        "fields": [
+         {
+          "p": "/code"
+         },
+         {
+          "p": "/label"
+         },
+         {
+          "p": "/channel",
+          "w": "radio"
+         },
+         {
+          "p": "/orderFlow",
+          "w": "mono",
+          "showIf": {
+           "field": "/channel",
+           "in": [
+            "KAFKA"
+           ]
+          },
+          "mandatoryIf": {
+           "field": "/channel",
+           "in": [
+            "KAFKA"
+           ]
+          }
+         },
+         {
+          "p": "/owner"
+         },
+         {
+          "p": "/active",
+          "w": "yesno"
+         },
+         {
+          "p": "/description",
+          "w": "area",
+          "wide": true
+         }
+        ],
+        "note": {
+         "en-US": "KAFKA: the order is published by this Connectors flow, the answer read on privacy.erasure.acks; REST: the system reports through the contract; MANUAL: the owner sets the order DONE.",
+         "fr-FR": "KAFKA : l'ordre part par ce flux Connectors, la réponse est lue sur privacy.erasure.acks ; REST : le système rend compte par le contrat ; MANUEL : le responsable passe l'ordre à « Faite »."
+        }
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

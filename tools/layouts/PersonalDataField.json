@@ -1,0 +1,144 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Champ personnel",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/PersonalDataField",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Field",
+    "fr-FR": "Champ"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "validation",
+        "id": "val",
+        "title": {
+         "en-US": "To review",
+         "fr-FR": "À traiter"
+        },
+        "sev": {
+         "error": true,
+         "warning": true,
+         "info": false
+        },
+        "group": "severity",
+        "max": 5,
+        "links": true,
+        "hideEmpty": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "linked",
+        "id": "tbl",
+        "title": {
+         "en-US": "Registered table",
+         "fr-FR": "Table enregistrée"
+        },
+        "fk": "/registeredTable",
+        "fields": [
+         "/domain",
+         "/tablePath",
+         "/historized"
+        ],
+        "open": true
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_f",
+        "title": {
+         "en-US": "Field",
+         "fr-FR": "Champ"
+        },
+        "fields": [
+         {
+          "p": "/registeredTable",
+          "w": "nocreate"
+         },
+         {
+          "p": "/fieldPath",
+          "w": "mono"
+         },
+         {
+          "p": "/category"
+         },
+         {
+          "p": "/status",
+          "w": "radio"
+         },
+         {
+          "p": "/purposes"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_anon",
+        "title": {
+         "en-US": "On erasure",
+         "fr-FR": "À l'effacement"
+        },
+        "fields": [
+         {
+          "p": "/anonymizationRule",
+          "w": "radio"
+         },
+         {
+          "p": "/fixedValue",
+          "showIf": {
+           "field": "/anonymizationRule",
+           "in": [
+            "FIXED"
+           ]
+          },
+          "mandatoryIf": {
+           "field": "/anonymizationRule",
+           "in": [
+            "FIXED"
+           ]
+          }
+         },
+         {
+          "p": "/catalogColumn",
+          "w": "mono",
+          "ro": true
+         }
+        ]
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}

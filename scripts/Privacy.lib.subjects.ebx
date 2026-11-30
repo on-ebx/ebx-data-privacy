@@ -1,0 +1,36 @@
+// Privacy.lib.subjects — which regulations apply to a person, from the country (or region) of residence.
+// Used by the triggers of /root/DataSubject (PrivacyGovernance); the request triggers copy the result when a request names none.
+uses core.data as db;
+
+/**
+ * Codes of the regulations that apply to a resident of a country or region (CountryRegulation.appliesOnResidence),
+ * the region's country included (a Californian resident is a US resident too), separated by '|'. Empty when unknown.
+ * (A library cannot return a list to its callers: CLAUDE.md §2.)
+ * @param ds the Privacy dataset
+ * @param country ISO code of the country or region of residence
+ * @return the codes, '|' separated
+ */
+export function applicableCodes(ds: dataset, country: string): string
+begin
+  if isNull(country) then return '';
+  var parent := '';
+  var qp := db.createQuery('select c.parent.code as p from x."Country" c where c.code = ?');
+  db.addDataset(qp, 'x', ds);
+  db.setParameter(qp, 0i, country);
+  const p := db.fetchFirst(qp);
+  if isNotNull(p) and isNotNull(db.field<string>(p, 'p')) then parent := db.field<string>(p, 'p');
+  var q := db.createQuery('select distinct r.regulation.code as code from x."CountryRegulation" r '
+    | 'where r.appliesOnResidence = true and (r.country.code = ? or r.country.code = ?) order by code');
+  db.addDataset(q, 'x', ds);
+  db.setParameter(q, 0i, country);
+  db.setParameter(q, 1i, parent);
+  var codes := '';
+  const rs := db.executeQuery(q);
+  for row in rs do
+  begin
+    if codes <> '' then codes := codes | '|';
+    codes := codes | db.field<string>(row, 'code');
+  end
+  db.close(rs);
+  return codes;
+end

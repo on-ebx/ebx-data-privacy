@@ -1,0 +1,9 @@
+target/
+tools/.last-build.log
+.DS_Store
+tools/.last-*.log
+
+tools/security/.test-users.json
+tools/security/.build/
+__pycache__/
+dist/

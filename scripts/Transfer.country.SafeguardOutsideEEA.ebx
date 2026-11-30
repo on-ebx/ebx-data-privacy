@@ -1,0 +1,32 @@
+// PrivacyGovernance /root/Transfer/country — node constraint "SafeguardOutsideEEA".
+// A transfer to a country outside the EEA that has no EU adequacy decision needs a safeguard (GDPR art. 44-46).
+// The EU (GDPR) adequacy list is the one checked: the register is kept by a controller established in the EU.
+uses core.data as db;
+uses core.message as msg;
+uses core.validation as v;
+
+export procedure check(record: .Transfer)
+begin
+  if isNull(record.country) or isNotNull(record.safeguard) then return;
+  const country := record.country.code;
+  var qc := db.createQuery('select c.eea as eea from p."Country" c where c.code = ?');
+  db.addDataset(qc, 'p', _ebx.dataset);
+  db.setParameter(qc, 0i, country);
+  const c := db.fetchFirst(qc);
+  if isNull(c) then return;
+  const eea := db.field<boolean>(c, 'eea');
+  if isNotNull(eea) and eea then return;
+  var qa := db.createQuery('select count(*) as n from p."CountryRegulation" r '
+    | 'where r.country.code = ? and r.regulation.code = \'GDPR\' and r.adequacy = true');
+  db.addDataset(qa, 'p', _ebx.dataset);
+  db.setParameter(qa, 0i, country);
+  const a := db.fetchFirst(qa);
+  if isNotNull(a) and db.field<decimal>(a, 'n') > 0 then return;
+  msg.addError('Transfert vers ' | country | ', hors EEE et sans décision d\'adéquation : choisir une garantie (RGPD art. 46). / Transfer to ' | country | ', outside the EEA with no adequacy decision: choose a safeguard (GDPR art. 46).');
+end
+
+export procedure setup()
+begin
+  v.addDependencyToModify('/root/Transfer/safeguard');
+  v.addDependencyToInsertDeleteAndModify('/root/CountryRegulation');
+end

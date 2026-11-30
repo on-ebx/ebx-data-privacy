@@ -1,0 +1,264 @@
+{
+ "format": "ebx-form-layout/1",
+ "name": "Réglementation",
+ "model": "urn:ebx:publication:PrivacyGovernance",
+ "table": "/root/Regulation",
+ "locales": [
+  "en-US",
+  "fr-FR"
+ ],
+ "tabs": [
+  {
+   "id": "gen",
+   "label": {
+    "en-US": "Regulation",
+    "fr-FR": "Réglementation"
+   },
+   "count": [],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "hero",
+        "id": "hero",
+        "title": "/name",
+        "sub": [
+         "/code",
+         "/zone"
+        ],
+        "chips": [
+         "/inForceSince"
+        ],
+        "status": "/authority"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "facts",
+        "id": "facts",
+        "title": {
+         "en-US": "Content",
+         "fr-FR": "Contenu"
+        },
+        "items": [
+         "/inForceSince",
+         "/breachDeadlineHours"
+        ],
+        "count": "/articles"
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_r",
+        "title": {
+         "en-US": "Regulation",
+         "fr-FR": "Réglementation"
+        },
+        "fields": [
+         {
+          "p": "/code"
+         },
+         {
+          "p": "/name"
+         },
+         {
+          "p": "/zone"
+         },
+         {
+          "p": "/inForceSince"
+         },
+         {
+          "p": "/authority",
+          "w": "nocreate"
+         },
+         {
+          "p": "/parentalConsentAge"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_br",
+        "title": {
+         "en-US": "Breach notification",
+         "fr-FR": "Notification des violations"
+        },
+        "fields": [
+         {
+          "p": "/breachAuthority",
+          "w": "nocreate"
+         },
+         {
+          "p": "/breachDeadlineHours",
+          "label": {
+           "en-US": "Notice to the authority (hours)",
+           "fr-FR": "Notification à l'autorité (heures)"
+          }
+         },
+         {
+          "p": "/breachDeadlineBusinessDays"
+         },
+         {
+          "p": "/breachAuthorityThreshold"
+         },
+         {
+          "p": "/breachAuthorityRisk",
+          "w": "radio"
+         },
+         {
+          "p": "/breachSubjectsRisk",
+          "w": "radio"
+         },
+         {
+          "p": "/breachSubjectsDays"
+         },
+         {
+          "p": "/breachAuthorityRule",
+          "w": "area",
+          "wide": true
+         },
+         {
+          "p": "/breachSubjectsRule",
+          "w": "area",
+          "wide": true
+         }
+        ],
+        "note": {
+         "en-US": "The figures drive the notification calendar of a breach; the texts are the reference shown to the DPO.",
+         "fr-FR": "Les chiffres calculent le calendrier de notification d'une violation ; les textes sont la référence montrée au DPO."
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_cm",
+        "title": {
+         "en-US": "Consent and transfers",
+         "fr-FR": "Consentement et transferts"
+        },
+        "fields": [
+         {
+          "p": "/consentModel",
+          "w": "radio"
+         },
+         {
+          "p": "/restrictsTransfers",
+          "w": "yesno"
+         }
+        ]
+       }
+      ]
+     ]
+    },
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "panel",
+        "id": "p_n",
+        "title": {
+         "en-US": "Notes",
+         "fr-FR": "Notes"
+        },
+        "fields": [
+         {
+          "p": "/notes",
+          "w": "area",
+          "wide": true
+         }
+        ]
+       }
+      ]
+     ],
+     "section": {
+      "on": true,
+      "title": {
+       "en-US": "Notes",
+       "fr-FR": "Notes"
+      },
+      "collapsed": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "rights",
+   "label": {
+    "en-US": "Rights",
+    "fr-FR": "Droits"
+   },
+   "count": [
+    "/rights"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_rights",
+        "a": "/rights",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "articles",
+   "label": {
+    "en-US": "Articles",
+    "fr-FR": "Articles"
+   },
+   "count": [
+    "/articles"
+   ],
+   "rows": [
+    {
+     "columns": 1,
+     "blocks": [
+      [
+       {
+        "type": "grid",
+        "id": "g_articles",
+        "a": "/articles",
+        "style": "native",
+        "lazy": true
+       }
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
