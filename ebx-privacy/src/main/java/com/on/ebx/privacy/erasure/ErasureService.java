@@ -393,6 +393,7 @@ public final class ErasureService implements UserService<RecordEntitySelection>
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Effacement", "Erasure"));
 			pContext.setDescription(text("Montre puis exécute l'effacement de la personne (valeurs courantes et historique), en respectant les gels légaux.",
 				"Shows then carries out the erasure of the person (current values and history), honouring legal holds."));

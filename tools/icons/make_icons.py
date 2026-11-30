@@ -16,6 +16,7 @@ HUES = {   # dark, mid, light
     'reference': ('#6b21a8', '#9333ea', '#d8b4fe'),
     'pilot': ('#0f766e', '#14b8a6', '#99f6e4'),
     'demo': ('#9d174d', '#db2777', '#f9a8d4'),
+    'kyc': ('#1e3a5f', '#0369a1', '#7dd3fc'),
 }
 
 # glyphs: functions of (dark, mid, light) -> SVG body
@@ -49,6 +50,8 @@ G = {
     'tag': lambda d, m, l: f'<path d="M1.5 2.5v5l7 7 6-6-7-7h-5c-.6 0-1 .4-1 1z" fill="{m}"/><circle cx="5" cy="5" r="1.4" fill="{l}"/><path d="M8.5 14.5 14.5 8.5" stroke="{d}" stroke-width="1.2"/>',
     'play': lambda d, m, l: f'<rect x="1" y="2" width="14" height="12" rx="2" fill="{l}"/><path d="M6.3 5.2v5.6L11 8z" fill="{d}"/>',
     'script': lambda d, m, l: f'<path d="M3 1.5h7l3 3v10H3z" fill="{l}"/><path d="M10 1.5V4.5h3" fill="{m}"/><path d="M5.3 7h5.4M5.3 9.3h5.4M5.3 11.6h3.4" stroke="{d}" stroke-width="1.2" stroke-linecap="round"/>',
+    'idcard': lambda d, m, l: f'<rect x="1" y="3" width="14" height="10" rx="1.5" fill="{l}"/><circle cx="5" cy="7" r="1.8" fill="{d}"/><path d="M2.4 11.4c0-1.6 1.2-2.5 2.6-2.5s2.6.9 2.6 2.5z" fill="{d}"/><rect x="9" y="6" width="4.5" height="1.3" rx=".6" fill="{m}"/><rect x="9" y="8.7" width="3.2" height="1.3" rx=".6" fill="{m}"/>',
+    'folder': lambda d, m, l: f'<path d="M1 4c0-.6.4-1 1-1h4l1.5 1.6H14c.6 0 1 .4 1 1V13c0 .6-.4 1-1 1H2c-.6 0-1-.4-1-1z" fill="{m}"/><circle cx="8" cy="8.3" r="1.7" fill="{l}"/><path d="M5 12.6c0-1.7 1.3-2.6 3-2.6s3 .9 3 2.6z" fill="{l}"/>',
     'reset': lambda d, m, l: f'<path d="M13 8a5 5 0 1 1-1.6-3.7" stroke="{m}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12.6 1.6v3.6H9" stroke="{d}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
 }
 
@@ -67,6 +70,8 @@ ICONS = {   # file name: (glyph, hue)
     'country-regulation': ('flag', 'reference'), 'country': ('globe', 'reference'), 'authority': ('badge', 'reference'),
     'transfer-safeguard': ('shieldcheck', 'reference'), 'data-category': ('tag', 'reference'),
     'subject-category': ('people', 'reference'),
+    'kyc': ('shieldcheck', 'kyc'), 'kyc-file': ('folder', 'kyc'), 'identity-document': ('idcard', 'kyc'),
+    'screening-alert': ('warning', 'kyc'),
     'demo': ('play', 'demo'), 'demo-scenario': ('script', 'demo'), 'demo-reset': ('reset', 'demo'),
 }
 

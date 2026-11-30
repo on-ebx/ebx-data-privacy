@@ -58,6 +58,23 @@ def probe_candidate(answer):
     return [c for c in answer['identification']['candidates'] if c['domain'] == DOMAIN]
 
 
+def unregister():
+    """Removes the probe domain with its table and fields (also what an interrupted run left)."""
+    for t in (call('GET', PRIV + 'RegisteredTable?pageSize=50&filter=' + urllib.parse.quote(f"./domain='{DOMAIN}'")) or {}).get('rows', []):
+        for f in call('GET', PRIV + 'PersonalDataField?pageSize=50&filter=' + urllib.parse.quote(f"./registeredTable='{v(t, 'id')}'"))['rows']:
+            call('DELETE', PRIV + f"PersonalDataField/{v(f, 'id')}")
+        call('DELETE', PRIV + f"RegisteredTable/{v(t, 'id')}")
+    call('DELETE', PRIV + f'RegisteredDomain/{DOMAIN}', expect=(404,))
+
+
+# the scratch model PrivacyProbe (with its Match and Merge policy) must exist: check it before writing anything
+if call('GET', PROBE + 'Person?pageSize=3&includeContent=false', expect=(404,)) is None:
+    unregister()
+    print('SKIPPED: this test needs the scratch dataset PrivacyProbe (Match and Merge on /root/Person), absent here')
+    sys.exit(0)
+
+
+unregister()
 # register the probe as a domain (rows deleted at the end)
 call('POST', PRIV + 'RegisteredDomain', {'rows': [{'content': {k: {'content': x} for k, x in {
     'code': DOMAIN, 'label': 'Test : PrivacyProbe (Match and Merge)', 'dataspace': 'PrivacyProbe', 'dataset': 'PrivacyProbe',
@@ -119,7 +136,6 @@ for s in subjects:
     call('DELETE', PRIV + f'DataSubject/{s}')
 for f in call('GET', PRIV + f"PersonalDataField?pageSize=50&filter=" + urllib.parse.quote(f"./registeredTable='{tid}'"))['rows']:
     call('DELETE', PRIV + f"PersonalDataField/{v(f, 'id')}")
-call('DELETE', PRIV + f'RegisteredTable/{tid}')
-call('DELETE', PRIV + f'RegisteredDomain/{DOMAIN}')
+unregister()
 print(f'{len(requests)} requests deleted, probe domain unregistered')
 sys.exit(1 if failures else 0)

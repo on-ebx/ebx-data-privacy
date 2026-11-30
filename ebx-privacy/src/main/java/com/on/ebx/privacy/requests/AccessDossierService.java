@@ -203,6 +203,7 @@ public final class AccessDossierService implements UserService<RecordEntitySelec
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Dossier d'accès", "Access dossier"));
 			pContext.setDescription(text("Compose la réponse à une demande d'accès à partir du registre et des données du domaine.",
 				"Puts together the answer to an access request from the register and the domain's data."));

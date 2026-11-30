@@ -210,6 +210,7 @@ public final class DemoResetService implements UserService<TableViewEntitySelect
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Réinitialiser la démo", "Reset the demo"));
 			pContext.setDescription(text("Retire ce que la démo a laissé : demandes de la présentation et jeux de démo, avec leurs workflows.",
 				"Removes what the demo left: the presentation's requests and the demo data sets, with their workflows."));

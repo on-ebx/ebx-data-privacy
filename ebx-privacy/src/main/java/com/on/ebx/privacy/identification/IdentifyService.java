@@ -314,6 +314,7 @@ public final class IdentifyService implements UserService<RecordEntitySelection>
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Identifier la personne", "Identify the person"));
 			pContext.setDescription(text("Rattache la demande à la personne trouvée dans les domaines enregistrés, ou confirme qu'aucune donnée n'est détenue.",
 				"Links the request to the person found in the registered domains, or confirms that no data is held."));

@@ -272,6 +272,7 @@ public final class BreachCalendarService implements UserService<RecordEntitySele
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Calendrier de notification", "Notification calendar"));
 			pContext.setDescription(text("Qui notifier, avant quand, selon les réglementations des personnes touchées.",
 				"Who to notify, by when, under the regulations of the persons affected."));

@@ -169,6 +169,7 @@ public final class DemoScenarioService implements UserService<TableViewEntitySel
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Scénarios de démo", "Demo scenarios"));
 			pContext.setDescription(text("Le pas à pas de la démo (français, anglais) et l'état des données de démo.",
 				"The demo step by step (French, English) and the state of the demo data."));

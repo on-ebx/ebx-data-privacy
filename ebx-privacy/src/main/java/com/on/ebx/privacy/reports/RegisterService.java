@@ -137,6 +137,7 @@ public final class RegisterService extends ReportPage
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Registre (art. 30)", "Record (art. 30)"));
 			pContext.setDescription(text("Le registre des activités de traitement, imprimable.", "The record of processing activities, printable."));
 		}

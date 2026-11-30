@@ -1,3 +1,3 @@
-Exported from EBX-Privacy commit 1208f5e070a20753edb3ace918a0aef96aab2ae6
-0.1.0: perspective restricted to the privacy roles at install, workflow test acts as the office account and removes leftovers, clean-instance results in the guides
+Exported from EBX-Privacy commit 9096c7fc0d00c8594295c157e1737c79e388da1c
+Merge feature/kyc-perspective: KYC section in the DataPrivacy perspective
 This repository is generated: every sync replaces its whole content. A change made here is lost at the next sync.

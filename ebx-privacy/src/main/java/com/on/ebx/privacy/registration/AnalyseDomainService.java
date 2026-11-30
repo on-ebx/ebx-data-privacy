@@ -220,6 +220,7 @@ public final class AnalyseDomainService implements UserService<RecordEntitySelec
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Analyser le domaine", "Analyse the domain"));
 			pContext.setDescription(text("Propose les tables liées à la personne et ses champs personnels, à partir du modèle et du catalogue.",
 				"Proposes the tables linked to the person and its personal fields, from the model and the data catalog."));

@@ -149,7 +149,9 @@ def perspective(ebx):
     code, _ = ebx.call('GET', '/ebx-dataservices/rest/data/v1/Bebx-manager/DataPrivacy/domain/properties/activated')
     if code == 200:
         return say(True, 'perspective DataPrivacy already there: left as it is')
-    items = json.loads(ebx.script('perspective.py').stdout)
+    # the KYC section only where the demo's KYC domain exists (dataset Kyc), never a menu entry on a missing dataset
+    kyc, _ = ebx.call('GET', '/ebx-dataservices/rest/data/v1/BKyc/Kyc/root/KycFile:count')
+    items = json.loads(ebx.script('perspective.py', *([] if kyc == 200 else ['--without-kyc'])).stdout)
     ebx.tool(endpoint, 'perspective_create', {'key': 'DataPrivacy', 'labelEn': 'Data privacy', 'labelFr': 'Protection des données',
                                              'logoUrl': '/ebx-privacy/www/logo-privacy.svg', 'items': items})
     code, page = ebx.call('GET', '/ebx-dataservices/rest/data/v1/Bebx-manager/DataPrivacy/domain/menuItem?pageSize=200&includeSelector=false')

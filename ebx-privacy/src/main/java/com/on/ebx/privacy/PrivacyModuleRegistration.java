@@ -22,10 +22,21 @@ import com.orchestranetworks.service.LoggingCategory;
 @WebListener
 public final class PrivacyModuleRegistration extends ModuleRegistrationListener
 {
+	/** The Actions submenu that holds this module's services. */
+	public static final com.orchestranetworks.service.ServiceGroupKey SERVICE_GROUP = com.orchestranetworks.service.ServiceGroupKey.forServiceGroupInModule("ebx-privacy", "Privacy");
+
 	@Override
 	public void handleServiceRegistration(final ModuleServiceRegistrationContext pContext)
 	{
 		super.handleServiceRegistration(pContext);
+		// one submenu per module in the Actions menus, registered before the services that use it
+		final com.onwbp.base.text.UserMessageString groupLabel = new com.onwbp.base.text.UserMessageString();
+		groupLabel.setString(java.util.Locale.FRENCH, "Protection des données");
+		groupLabel.setStringForDefault("Data privacy");
+		final com.onwbp.base.text.UserMessageString groupDescription = new com.onwbp.base.text.UserMessageString();
+		groupDescription.setString(java.util.Locale.FRENCH, "Demandes des personnes, effacement, violations et registre.");
+		groupDescription.setStringForDefault("Data subject requests, erasure, breaches and record of processing.");
+		pContext.registerServiceGroup(SERVICE_GROUP, groupLabel, groupDescription);
 		pContext.registerUserService(new AnalyseDomainService.Declaration(pContext.getModuleName()));
 		pContext.registerUserService(new AccessDossierService.Declaration(pContext.getModuleName()));
 		pContext.registerUserService(new ErasureService.Declaration(pContext.getModuleName()));

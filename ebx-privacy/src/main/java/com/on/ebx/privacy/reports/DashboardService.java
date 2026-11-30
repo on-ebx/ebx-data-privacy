@@ -170,6 +170,7 @@ public final class DashboardService extends ReportPage
 		@Override
 		public void defineProperties(final UserServicePropertiesDefinitionContext pContext)
 		{
+			pContext.setGroup(com.on.ebx.privacy.PrivacyModuleRegistration.SERVICE_GROUP);
 			pContext.setLabel(text("Tableau de bord", "Dashboard"));
 			pContext.setDescription(text("Ce qui attend le DPO : demandes en retard, notifications de violation, écarts de transfert.",
 				"What waits for the DPO: overdue requests, breach notifications, transfer gaps."));
