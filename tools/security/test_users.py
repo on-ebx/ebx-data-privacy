@@ -8,7 +8,7 @@ changes nothing), PrivacyIntake (a channel's technical account). Accounts privac
 privacy.auditor, privacy.intake. Their passwords are drawn at random on the first run and kept in .test-users.json next
 to this file (git-ignored, mode 600): tests read them there; they are never printed. The directory stores
 DirectoryDefault.hashPassword(login, password), computed here by HashPassword.java against the server's own jars (a clear
-password written through Data Services never matches, CLAUDE.md §16).
+password written through Data Services never matches).
 """
 import json, os, secrets, string, subprocess, sys, urllib.error, urllib.parse, urllib.request
 

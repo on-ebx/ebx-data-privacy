@@ -1,13 +1,12 @@
 # ON EBX Privacy — demo guide
 
-As of 2026-10-22 (identity check and roles included). French version: the "Guide de démonstration" doc in Claude Docs (same content).
+As of 2026-10-22 (identity check and roles included).
 Step-by-step pages for the presenter (who plays each step, what to type, what you should see, what to say), in French and
-English: menu **Demo → Demo scenarios** of the perspective, or https://claude.ai/artifact/GRGwB14kxvYvBbbzG5iCKs (FR) and
-https://claude.ai/artifact/WuwFzGmTK1KcYJaV3LBtKA (EN), sources in `docs/scenario/`.
+English: menu **Demo → Demo scenarios** of the perspective, sources in `docs/scenario/`.
 
 ## Before the demo
 
-The demo runs on the FT 6.3 RC instance (http://localhost:8080), perspective **DataPrivacy**:
+The demo runs on an ON EBX instance (here http://localhost:8080), perspective **DataPrivacy**:
 `/ebx-ui/ui/custom/DataPrivacy`. It opens on the dashboard; the "Oversight" section also holds the record of art. 30.
 
 Preparing the demo, from this repository (EBX credentials of an administrator in `EBX_AUTHORIZATION`):
@@ -71,7 +70,7 @@ request is handled.
 
 ## The REST calls of path 1, ready to send
 
-Played as written on 2026-10-22 against the RC (customer 12 of the B2C domain, Danielle Sankey). Every call is made as
+The example uses customer 12 of the B2C domain (Danielle Sankey). Every call is made as
 the customer portal, i.e. the test account `privacy.intake` (role PrivacyIntake; its password is in
 `tools/security/.test-users.json`, created by `tools/security/test_users.py`). Basic authentication, JSON in and out.
 
@@ -86,7 +85,7 @@ export INTAKE_PW="$(python3 -c "import json;print(json.load(open('tools/security
 curl -s -u "privacy.intake:$INTAKE_PW" -H 'Content-Type: application/json' \
   -X POST "$EBX/ebx-privacy/rest/v1/requests" \
   -d '{"type":"ACCESS","channel":"portal","country":"FR",
-       "person":{"lastName":"Sankey","firstName":"Danielle","email":"danielle.sankey@example.com"}}'
+       "person":{"lastName":"Sankey","firstName":"Danielle","email":"danielle.sankey@tibco.com"}}'
 ```
 
 Answer (201; the `note` is in French unless the URL ends with `?lang=en`):
@@ -115,18 +114,18 @@ curl -s -u "privacy.intake:$INTAKE_PW" -H 'Content-Type: application/json' \
 
 ```json
 {"jsonrpc": "2.0", "id": 1, "result": {"request": "415", "check": "10", "status": "SENT",
- "sentTo": "d***@example.com", "expiresAt": "2026-10-22T14:08:28"}}
+ "sentTo": "d***@tibco.com", "expiresAt": "2026-10-22T14:08:28"}}
 ```
 
 **3. The code on Kafka** (what the mailing system receives; here, to show it on screen)
 
 ```bash
-~/kafka_2.13-4.2.0/bin/kafka-console-consumer.sh --bootstrap-server localhost:9082 \
+<kafka>/bin/kafka-console-consumer.sh --bootstrap-server localhost:9082 \
   --topic privacy.identity.codes --from-beginning --timeout-ms 8000 | tail -1
 ```
 
 ```json
-{"check": 10, "request": "415", "to": "danielle.sankey@example.com", "code": "<6 digits>", "language": "fr",
+{"check": 10, "request": "415", "to": "danielle.sankey@tibco.com", "code": "<6 digits>", "language": "fr",
  "expiresAt": "2026-10-22T14:08:28.499"}
 ```
 
@@ -158,7 +157,7 @@ is only returned). Before step 4 it answers 409 `{"code": "IDENTITY_NOT_VERIFIED
 | JSON-RPC error `FORBIDDEN` / `INVALID_PARAMS` / `NOT_FOUND` | contract call refused, the message says why |
 | 409 `IDENTITY_NOT_VERIFIED` | the dossier or the erasure waits for a verified identity |
 
-The same calls in one command each: `tools/demo/portal.py access Sankey Danielle danielle.sankey@example.com`, then
+The same calls in one command each: `tools/demo/portal.py access Sankey Danielle danielle.sankey@tibco.com`, then
 `challenge <no.>`, `code <no.>`, `verify <no.> <code>`. After the demo, **Demo → Reset the demo** removes the requests the
 portal sent (channel `portal`).
 
@@ -276,7 +275,7 @@ Limits to know before the demo:
   register's texts in the French column, the English text being its own column; a reference row added later without
   its English text has an empty English label until `tools/seed/english.py` is completed.
 - The three control messages written in script show French and English side by side (a script message keeps its
-  severity only through a message bundle, and bundles are refused on this instance).
+  severity only through a message bundle).
 - For Germany, only the federal authority (BfDI) is loaded, not the 16 Länder authorities.
 - Salesforce is simulated; the Kafka flow is real. The identity code is published on Kafka: sending the e-mail itself
   is the mailing system's job.

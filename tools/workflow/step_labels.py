@@ -3,7 +3,7 @@
 
   EBX_AUTHORIZATION='Basic …' step_labels.py
 
-The workflow MCP tools take one string per step label (CLAUDE.md §7), so the model imported from PrivacyRequest.json
+The workflow MCP tools take one string per step label, so the model imported from PrivacyRequest.json
 carries English only; this writes both locales over Data Services (ebx-workflow-definitions / PrivacyRequest /
 definition/pnode). Republish the model afterwards (workflow_publication_publish, mode UPDATE): a publication is a snapshot.
 """

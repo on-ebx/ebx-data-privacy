@@ -112,7 +112,7 @@ check('the auditor cannot open a request (403)', code == 403, code)
 if isinstance(opened, dict) and opened.get('request'):
     rid = opened['request']
     wfs = call('admin', 'GET', WF + 'publications/PrivacyRequest/workflows?pageSize=500')[1] or {}
-    time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item (RC4 product bug)
+    time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item
     for w in wfs.get('rows', []):
         if any(e.get('name') == 'requestId' and e.get('value') == rid for e in (w.get('dataContext') or {}).get('entries', [])):
             call('admin', 'POST', WF + f"workflows/{urllib.parse.quote(w['key'], safe='')}/actions/terminate")

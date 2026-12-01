@@ -16,8 +16,8 @@ LABELS = {
 }
 # English record label of the tables whose label reads a French text: the same pattern on the English twin (model.py
 # TRANSLATED). Written in the DMA screen (table › Advanced properties › Default label › localized label, en-US = this,
-# fr-FR = LABELS), the data-model MCP server having no operation for it on 6.3.0-rc4; done 2026-10-24. Labels built on
-# a foreign key or an enumeration follow the reader's language by themselves.
+# fr-FR = LABELS). Labels built on a foreign key or an
+# enumeration follow the reader's language by themselves.
 ENGLISH = {
     'Regulation': '${./nameEn}', 'LegalBasis': '${./labelEn}', 'PersonalDataCategory': '${./labelEn}',
     'DataSubjectCategory': '${./labelEn}', 'Country': '${./nameEn}', 'SupervisoryAuthority': '${./nameEn}',

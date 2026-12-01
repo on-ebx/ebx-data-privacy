@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installs ebx-privacy into the FastTrack workspace served by Tomcat (default: FT 6.3 RC): copies the module next to the
+# Installs ebx-privacy into the FastTrack workspace served by Tomcat: copies the module next to the
 # other custom modules, compiles it into its target/classes and writes the Tomcat context if it is missing.
 # A new context hot-deploys (autoDeploy); changed classes need a Tomcat restart.
 #   EBX_WORKSPACE=<workspace>/ebx-ps-fasttrack tools/install.sh

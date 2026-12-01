@@ -12,7 +12,7 @@
   install.py, LISEZMOI.md, README.md
 Nothing secret goes in: no password, no connector secret (Connectors never exports them), no person or request.
 """
-import json, os, shutil, subprocess, sys, urllib.request, zipfile
+import json, os, re, shutil, subprocess, sys, urllib.request, zipfile
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 HOST = os.environ.get('EBX_URL', 'http://localhost:8080')
@@ -70,6 +70,11 @@ def main():
 
     config = json.loads(mcp(HOST + '/ebx-connectors/rest/mcp', 'connectors_config_export', {'connector': 'Kafka'}))
     config['mappings'] = [m for m in config['mappings'] if m.get('label') in FLOWS]
+    # Connectors refuses a ${placeholder} outside a string literal in a key predicate (KEY_PREDICATE_PLACEHOLDER_UNQUOTED);
+    # a quoted value is compared with the field's type, so ./id='${execution}' finds the integer key as ./id=${execution} did.
+    for m in config['mappings']:
+        if m.get('keyPredicate'):
+            m['keyPredicate'] = re.sub(r"(?<!')(\$\{[A-Za-z0-9_.]+\})(?!')", r"'\1'", m['keyPredicate'])
     missing = set(FLOWS) - {m['label'] for m in config['mappings']}
     if missing:
         sys.exit(f'flows not found: {missing}')

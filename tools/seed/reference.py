@@ -1,8 +1,7 @@
 """Reference data of PrivacyGovernance, curated by hand.
 
-Deadlines and rights: checked on 2026-10-15 against the texts or the authorities' sites (sources in the design doc,
-section "Réglementations couvertes"); anything not confirmed there is left empty (deadline UNSPECIFIED) or flagged
-in `notes`. EU adequacy list: European Commission page, read 2026-10-20 (17 decisions, Brazil 2026-01-26).
+Deadlines and rights: checked on 2026-10-15 against the texts or the authorities' sites; anything not confirmed is
+left empty (deadline UNSPECIFIED) or flagged in `notes`. EU adequacy list: European Commission page, read 2026-10-20 (17 decisions, Brazil 2026-01-26).
 Article references use the codes produced by legislation_gov_uk.py / fedlex.py ('Art.12(3)').
 """
 

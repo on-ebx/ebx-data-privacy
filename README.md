@@ -1,20 +1,15 @@
 # ebx-privacy — data protection governance for ON EBX
 
-> This repository is published from ON EBX's development repository. A change made here is overwritten by the next
-> publication: report issues and propose changes to ON EBX.
-
 A module for ON EBX 6.3 that keeps the register of processing, consents, data subject requests, legal holds and
 breaches for any MDM domain, across several regulations (GDPR, UK GDPR, Swiss nFADP, CCPA, LGPD, Quebec Law 25,
 PIPEDA, PIPL, DPDP, APPI, PIPA, Australian Privacy Act, Singapore PDPA). A domain registers itself by data
 (`RegisteredDomain`, `RegisteredTable`, `PersonalDataField`): its own model does not change.
 
-Design: the Claude Doc "ebx-privacy : protection des données pour ON EBX".
-
 ## What is in place
 
 | Lot | Content | State |
 |---|---|---|
-| 0 | Probe of `Repository.newAnonymizer()` (history anonymization), `/ebx-privacy/probe/anonymize-history` | measured 2026-10-16 |
+| 0 | Probe of `Repository.newAnonymizer()` (history anonymization), `/ebx-privacy/probe/anonymize-history` | done 2026-10-16 |
 | 1 | Data model `PrivacyGovernance` (25 tables), dataset `Privacy`, regulation texts and reference data, due dates | done 2026-10-20 |
 | — | Perspective `DataPrivacy` with the module's own icons and logo | done 2026-10-20 |
 | 2 | Controls (7 null-safe XPath rules, 2 script constraints), domain analysis from the schema and the data catalog (REST + "Analyse the domain" record service), first domain BtoCCustomers, sample B2C register | done 2026-10-20 |
@@ -34,11 +29,19 @@ again), does not touch current values nor snapshots, and current values must be 
 - `tools/test/` — live tests: due dates (8 cases), controls (12 cases).
 - `tools/seed/sample_register.py` — a sample register of processing for the B2C domain (demo data).
 
-## Build and install (FT 6.3 RC)
+## Build and install
 
 ```bash
-EBX_WORKSPACE="$HOME/Fasttrack/Test 6.3.0/FT 6.3 RC/Workspace/ebx-ps-fasttrack" tools/install.sh
+EBX_WORKSPACE="/path/to/Workspace/ebx-ps-fasttrack" tools/install.sh
 ```
 
 A new context hot-deploys; changed classes are reloaded by touching `conf/Catalina/localhost/ebx-privacy.xml`.
 The tools read `EBX_URL` (default `http://localhost:8080`) and `EBX_AUTHORIZATION` from the environment.
+
+## Versions
+
+- **0.1.1** (2026-12-01): the module's services are grouped in one Actions submenu; the DataPrivacy perspective gains a
+  KYC (AML/CFT) section on the demo's KYC domain; the delivery package writes the key predicate of the erasure
+  acknowledgements flow as `./id='${execution}'`, which current Connectors versions require, and `install.py` reports a
+  refused flow import as a failure; documentation and comments reworded for publication. No data model change.
+- **0.1.0** (2026-10-24): first release.

@@ -13,8 +13,8 @@ Model permissions apply to every dataset built on the publication. W = read-writ
   identity checks                the address and the code (until sent), the code's hash and salt: hidden from every role
   identity verified at / how     read only for the lawyer and the agent (set by the code check or the office)
 
-The value access default is written first for every profile: a profile first created by the table actions is hidden
-(CLAUDE.md §6). Dataspace and dataset permissions (who may open Privacy at all) are set in the UI (CLAUDE.md §9).
+The value access default is written first for every profile: a profile first created by the table actions is hidden.
+Dataspace and dataset permissions (who may open Privacy at all) are set in the UI.
 The actions that write with all privileges (erasure, identification, breaches, contract) are guarded by PrivacyRoles.
 """
 import json, os, subprocess, sys

@@ -1,5 +1,4 @@
 <title>Scénario Privacy ON EBX</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -116,7 +115,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
     <h1>Une personne exerce ses droits, dans neuf pays, de la demande à la preuve</h1>
     <p class="lede">Quarante-cinq minutes. Une demande d'accès arrive du portail client ; EBX retrouve la personne seul, vérifie son identité par un code envoyé à l'adresse connue et compose la réponse. Puis un retrait de consentement qui atteint le marketing en une seconde, un effacement qui garde ce que la loi oblige à garder, une violation de données dans huit pays avec son calendrier de notifications, et le pilotage du DPO.</p>
     <div class="facts">
-      <span>Instance <b>6.3 RC</b> · <span class="mono">localhost:8080</span></span>
+      <span>Instance <b>6.3</b> · <span class="mono">localhost:8080</span></span>
       <span>Perspective <b>Protection des données</b> (<span class="mono">DataPrivacy</span>)</span>
       <span>Appels du portail <b class="mono">tools/demo/portal.py</b></span>
     </div>
@@ -171,7 +170,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
     </div>
   </section>
 
-  <footer>Guide de démonstration complet : <span class="mono">docs/DEMO.md</span> du dépôt ebx-privacy (en anglais), et le document « ON EBX Privacy — guide de démonstration ». Les numéros de demande et de client changent à chaque préparation : prendre ceux que donne la réponse précédente.</footer>
+  <footer>Guide de démonstration complet : <span class="mono">docs/DEMO.md</span> du dépôt ebx-privacy (en anglais). Les numéros de demande et de client changent à chaque préparation : prendre ceux que donne la réponse précédente.</footer>
 </div>
 
 <script>
@@ -187,7 +186,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
   var CHAPTERS = [
     { title: '1. Une demande d\'accès, du portail à la réponse', dur: '12 min', intro: 'La demande arrive d\'un canal, la personne est retrouvée seule dans les domaines, son identité est vérifiée avant toute réponse.', steps: [
       { who: 'portal', title: 'Le portail envoie la demande', do: [
-        'Terminal : <code>tools/demo/portal.py access Sankey Danielle danielle.sankey@example.com</code>'],
+        'Terminal : <code>tools/demo/portal.py access Sankey Danielle danielle.sankey@tibco.com</code>'],
         see: [
         '<b>201</b> et le numéro de la demande ; échéance un mois après la réception (RGPD, cliente en France).',
         'Identification <b>AUTO</b> : « Rattachée automatiquement : BTOC_CUSTOMERS 12 (e-mail, nom, prénom) » ; un seul candidat, certain.',
@@ -205,7 +204,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
         '<code>tools/demo/portal.py challenge &lt;n°&gt;</code> (le numéro de la demande).',
         '<code>tools/demo/portal.py code &lt;n°&gt;</code> : le message tel que l\'outil d\'envoi de courriels le reçoit sur Kafka.'],
         see: [
-        '<code>"status": "SENT"</code>, <code>"sentTo": "d***@example.com"</code>, une expiration dans 30 minutes.',
+        '<code>"status": "SENT"</code>, <code>"sentTo": "d***@tibco.com"</code>, une expiration dans 30 minutes.',
         'Sur le topic <code>privacy.identity.codes</code> : l\'adresse complète, le code à six chiffres, la langue <code>fr</code>.'],
         say: 'Le code part vers l\'adresse de la fiche client, jamais vers celle tapée dans la demande : un imposteur qui donne sa propre adresse ne reçoit rien. EBX ne garde du code qu\'une empreinte, cachée à tous les rôles.' },
       { who: 'portal', title: 'La cliente saisit le code', do: [
@@ -216,7 +215,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
         'Recharger la demande : champs <b>Identité vérifiée le</b> et <b>Identité vérifiée comment</b>, onglet <b>Contrôles d\'identité</b>.',
         'Onglet Suivi → Ouvrir la tâche → <b>Enregistrer dans la réponse</b>, puis accepter la tâche.'],
         see: [
-        '« Code envoyé par e-mail à d***@example.com (adresse du domaine BTOC_CUSTOMERS), contrôle n » ; onglet Contrôles d\'identité : statut VERIFIED.',
+        '« Code envoyé par e-mail à d***@tibco.com (adresse du domaine BTOC_CUSTOMERS), contrôle n » ; onglet Contrôles d\'identité : statut VERIFIED.',
         'La check-list est complète ; la réponse à la personne contient le dossier.'],
         say: 'Une personne relit toujours la réponse avant l\'envoi. Au guichet, le service client peut confirmer une pièce d\'identité à la place du code (contrat <code>identity.confirm</code>) : qui l\'a fait et comment restent sur la demande.' },
       { who: 'dpo', title: 'La même demande dans neuf pays', do: [

@@ -588,7 +588,7 @@ public final class AccessDossier
 	{
 		if (pKey == null)
 			return null;
-		// a formatted key (escaping included), as a foreign-key field holds it (CLAUDE.md §9)
+		// a formatted key (escaping included), as a foreign-key field holds it
 		return this.privacy.getTable(Path.parse(pTable)).lookupAdaptationByPrimaryKey(PrimaryKey.parseString(pKey));
 	}
 

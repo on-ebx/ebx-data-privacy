@@ -46,7 +46,7 @@ public final class PrivacyModuleRegistration extends ModuleRegistrationListener
 		pContext.registerUserService(new DashboardService.Declaration(pContext.getModuleName()));
 		pContext.registerUserService(new com.on.ebx.privacy.demo.DemoResetService.Declaration(pContext.getModuleName()));
 		pContext.registerUserService(new com.on.ebx.privacy.demo.DemoScenarioService.Declaration(pContext.getModuleName()));
-		// here rather than at repository start-up: a reload of the context runs this hook again (CLAUDE.md §9)
+		// here rather than at repository start-up: a reload of the context runs this hook again
 		Contract.register();
 		LoggingCategory.getKernel().info("[ebx-privacy] contract " + Contract.NAME + " " + Contract.VERSION + " registered as " + Contract.OBJECT_NAME);
 		try

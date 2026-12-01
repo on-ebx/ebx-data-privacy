@@ -1,5 +1,4 @@
 <title>ON EBX Privacy Scenario</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -116,7 +115,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
     <h1>A person exercises their rights, in nine countries, from the request to the proof</h1>
     <p class="lede">Forty-five minutes. An access request comes from the customer portal; EBX finds the person on its own, checks their identity with a code sent to the address on file and puts the answer together. Then a consent withdrawal that reaches marketing within a second, an erasure that keeps what the law requires to keep, a data breach in eight countries with its notification calendar, and the DPO's oversight.</p>
     <div class="facts">
-      <span>Instance <b>6.3 RC</b> · <span class="mono">localhost:8080</span></span>
+      <span>Instance <b>6.3</b> · <span class="mono">localhost:8080</span></span>
       <span>Perspective <b>Data privacy</b> (<span class="mono">DataPrivacy</span>)</span>
       <span>Portal calls <b class="mono">tools/demo/portal.py</b></span>
     </div>
@@ -171,7 +170,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
     </div>
   </section>
 
-  <footer>Full demo guide: <span class="mono">docs/DEMO.md</span> in the ebx-privacy repository, and the "ON EBX Privacy — demo guide" document. Request and customer numbers change at every preparation: take the ones the previous answer gives.</footer>
+  <footer>Full demo guide: <span class="mono">docs/DEMO.md</span> in the ebx-privacy repository. Request and customer numbers change at every preparation: take the ones the previous answer gives.</footer>
 </div>
 
 <script>
@@ -187,7 +186,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
   var CHAPTERS = [
     { title: '1. An access request, from the portal to the answer', dur: '12 min', intro: 'The request comes from a channel, the person is found in the domains on their own, and their identity is checked before anything is answered.', steps: [
       { who: 'portal', title: 'The portal sends the request', do: [
-        'Terminal: <code>tools/demo/portal.py access Sankey Danielle danielle.sankey@example.com</code>'],
+        'Terminal: <code>tools/demo/portal.py access Sankey Danielle danielle.sankey@tibco.com</code>'],
         see: [
         '<b>201</b> and the request number; due date one month after receipt (GDPR, customer in France).',
         'Identification <b>AUTO</b>: "Linked automatically: BTOC_CUSTOMERS 12 (e-mail, last name, first name)"; one candidate, certain.',
@@ -205,7 +204,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
         '<code>tools/demo/portal.py challenge &lt;no.&gt;</code> (the request number).',
         '<code>tools/demo/portal.py code &lt;no.&gt;</code>: the message as the mailing system receives it on Kafka.'],
         see: [
-        '<code>"status": "SENT"</code>, <code>"sentTo": "d***@example.com"</code>, an expiry 30 minutes later.',
+        '<code>"status": "SENT"</code>, <code>"sentTo": "d***@tibco.com"</code>, an expiry 30 minutes later.',
         'On topic <code>privacy.identity.codes</code>: the full address, the six-digit code, the language <code>fr</code>.'],
         say: 'The code goes to the address in the customer\'s own record, never to the one typed in the request: an impostor who gives their own address receives nothing. EBX keeps only a hash of the code, hidden from every role.' },
       { who: 'portal', title: 'The customer types the code', do: [
@@ -216,7 +215,7 @@ footer { margin-top: 40px; font-size: 13px; color: var(--muted); }
         'Reload the request: fields <b>Identity verified at</b> and <b>Identity verified how</b>, tab <b>Identity checks</b>.',
         'Tab Follow-up → Open the task → <b>Save into the answer</b>, then accept the task.'],
         see: [
-        '"Code sent by e-mail to d***@example.com (address on file in BTOC_CUSTOMERS), check n"; Identity checks tab: status VERIFIED.',
+        '"Code sent by e-mail to d***@tibco.com (address on file in BTOC_CUSTOMERS), check n"; Identity checks tab: status VERIFIED.',
         'The checklist is complete; the answer to the person holds the dossier.'],
         say: 'A person always reads the answer before it is sent. At the counter, customer service can confirm an ID card instead of the code (contract <code>identity.confirm</code>): who did it and how stay on the request.' },
       { who: 'dpo', title: 'The same request in nine countries', do: [

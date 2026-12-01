@@ -159,7 +159,7 @@ try:
     check('a consent withdrawal needs no proof', rpc('privacy.intake', 'identity.challenge', {'request': rid3}).get('status') == 'NOT_REQUIRED')
 finally:
     _, wfs = call('admin', 'GET', WF + 'publications/PrivacyRequest/workflows?pageSize=500')
-    time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item (RC4 product bug)
+    time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item
     for w in (wfs or {}).get('rows', []) if isinstance(wfs, dict) else []:
         if any(e.get('name') == 'requestId' and e.get('value') in created for e in (w.get('dataContext') or {}).get('entries', [])):
             call('admin', 'POST', WF + f"workflows/{urllib.parse.quote(w['key'], safe='')}/actions/terminate")

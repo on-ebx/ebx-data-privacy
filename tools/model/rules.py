@@ -4,7 +4,7 @@
 A DMA validation-rule predicate states what MUST be true. EBX XPath is three-valued: `not(./b = 'true')` is
 FALSE when b is empty, so every rule tests the empty case first (osd:is-null). Messages are written in French (fr-FR) then
 in English (en-US, `--english`: set_validation_rule_message on each rule found by its predicate) and cite the article they
-enforce: a rule's message exists only in the locales written (CLAUDE.md §6), a reader in any other language gets an empty one.
+enforce: a rule's message exists only in the locales written, a reader in any other language gets an empty one.
 """
 import json, sys
 

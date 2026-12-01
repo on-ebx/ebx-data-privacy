@@ -168,7 +168,7 @@ public final class DomainAnalyzer
 	{
 		final AdaptationTable tables = privacyTable("/root/RegisteredTable");
 		final AdaptationTable fields = privacyTable("/root/PersonalDataField");
-		// read everything first: no predicate read on a table this Procedure has written (Lucene refresh, CLAUDE.md §5)
+		// read everything first: no predicate read on a table this Procedure has written (Lucene refresh)
 		final Existing existing = existing(pDomainCode);
 		final Map<String, Adaptation> existingTables = existing.tables;
 		final Map<String, Adaptation> existingFields = existing.fields;

@@ -35,7 +35,7 @@ import com.orchestranetworks.service.ValueContextForUpdate;
  * Erasure of a person (GDPR art. 17 and its equivalents), driven by the register: every registered table of the
  * person's domain, every classified field with its anonymization rule, the table's choice ANONYMIZE or DELETE.
  *
- * <p>Order of work, as measured in lot 0 (CLAUDE.md §9): current values first, triggers off (otherwise Match and Merge
+ * <p>Order of work: current values first, triggers off (otherwise Match and Merge
  * pairs the anonymized records as suspects of each other), then the history of each historized table in every
  * dataspace — closed dataspaces below the domain's are reopened and closed again, since the anonymizer only sees open
  * ones. Snapshots are not history: they are counted and reported, never rewritten.</p>

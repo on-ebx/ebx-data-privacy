@@ -20,7 +20,7 @@ describes the FastTrack demo domains (`package.py --with-register` adds it to th
 
 ## Prerequisites on the target instance
 
-- ON EBX **6.3** (replayed end to end on an empty 6.3.0-rc4 repository on 2026-10-24: every step and every check passed, 21 s), locales `fr-FR` and `en-US` enabled, an administrator account, Python 3.
+- ON EBX **6.3**, locales `fr-FR` and `en-US` enabled, an administrator account, Python 3.
 - Modules deployed: **ebx-connectors** (flows, contract) and **ebx-layout-designer** (the model declares its forms: without
   it, publishing the model is refused). **ebx-perspective-admin** is optional (without it, create the perspective by hand).
 - MCP servers `data-model` and `workflow-modeling` open to administrators (Administration → MCP servers).
@@ -46,10 +46,8 @@ describes the FastTrack demo domains (`package.py --with-register` adds it to th
 On an instance whose scheduler was paused globally (a migrated repository), the task stays paused until the administrator
 resumes it (Administration → Task scheduler).
 
-## Checked on a clean instance
+## Tests
 
-Replayed on an empty 6.3.0-rc4 repository on 2026-10-24 (core wars, ebx-connectors, ebx-layout-designer, ebx-perspective-admin,
-no add-on), then the test suite run there with the test accounts of `tools/security/test_users.py`: deadlines, subjects, controls
-and breach pass; the request workflow passes 12 of 13 (the access dossier is empty without a registered business domain). The
-other tests need the FastTrack demo domains (BtoCCustomers, the KYC model) or the example register, absent from a clean instance
-by design.
+The test suite runs with the test accounts of `tools/security/test_users.py`. The access dossier is empty without a registered
+business domain, and several tests need the FastTrack demo domains (BtoCCustomers, the KYC model) or the example register,
+absent from a clean instance by design.
