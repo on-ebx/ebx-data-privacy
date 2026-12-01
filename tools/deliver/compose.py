@@ -3,7 +3,7 @@
 
   EBX_AUTHORIZATION='Basic …' compose.py <archive.zip> [--with-register]
 
-What travels by Staging (CLAUDE.md §6): the five roles, the data model PrivacyGovernance and its publication (data-model
+What travels by Staging: the five roles, the data model PrivacyGovernance and its publication (data-model
 scripts, validation rules, permissions and the enumeration / record labels go with them), dataspace Privacy and its
 permissions, dataset Privacy, the REFERENCE tables (regulations, rights, articles in French and English, legal bases,
 data categories, countries, authorities, safeguards), the two script libraries and the workflow script, as sources and as

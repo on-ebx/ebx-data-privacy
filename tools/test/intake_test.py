@@ -166,7 +166,7 @@ try:
 finally:
     # cleanup, whatever happened above: terminate the instances, delete requests, candidates, presences, persons
     _, wfs = call('GET', WF + 'publications/PrivacyRequest/workflows?pageSize=200')
-    time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item (RC4 product bug)
+    time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item
     for w in wfs.get('rows', []):
         if any(f'"value": "{r}"' in json.dumps(w.get('dataContext')) for r in created['requests']):
             call('POST', WF + f"workflows/{urllib.parse.quote(w['key'], safe='')}/actions/terminate", expect=(400, 404, 409))

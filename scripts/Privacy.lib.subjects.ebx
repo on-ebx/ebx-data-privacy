@@ -5,7 +5,7 @@ uses core.data as db;
 /**
  * Codes of the regulations that apply to a resident of a country or region (CountryRegulation.appliesOnResidence),
  * the region's country included (a Californian resident is a US resident too), separated by '|'. Empty when unknown.
- * (A library cannot return a list to its callers: CLAUDE.md §2.)
+ * (A library cannot return a list to its callers.)
  * @param ds the Privacy dataset
  * @param country ISO code of the country or region of residence
  * @return the codes, '|' separated

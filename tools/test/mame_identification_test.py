@@ -118,7 +118,7 @@ check('customer number: CERTAIN in the probe domain', any(c['recordKey'] == '1' 
 
 # cleanup
 wfs = call('GET', WF + 'publications/PrivacyRequest/workflows?pageSize=200') or {}
-time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item (RC4 product bug)
+time.sleep(3)   # a workflow terminated while its first token still runs leaves an orphan work item
 for w in wfs.get('rows', []):
     if any(f'"value": "{r}"' in json.dumps(w.get('dataContext')) for r in requests):
         call('POST', WF + f"workflows/{urllib.parse.quote(w['key'], safe='')}/actions/terminate", expect=(400, 404, 409))

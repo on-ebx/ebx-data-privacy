@@ -88,8 +88,8 @@ def check(ebx):
 def archive(ebx):
     """Imports the Staging archive. On an empty instance the first pass imports the model's publication before the two
     script libraries its triggers import ("Library 'Privacy.lib.subjects' is not published or does not exist"), and the
-    dataset and tables fail after it: a second pass, the libraries now published, imports them (measured 2026-10-24 on a
-    clean 6.3.0-rc4, product defect reported). Only the last pass counts."""
+    dataset and tables fail after it: a second pass, the libraries now published, imports them. Only the last pass
+    counts."""
     print('archive')
     data = open(os.path.join(INSTANCE, 'privacy-staging.zip'), 'rb').read()
     for attempt in (1, 2):
@@ -129,6 +129,12 @@ def flows(ebx):
     print('flows')
     config = open(os.path.join(INSTANCE, 'connectors-privacy.json')).read()
     answer = ebx.tool('/ebx-connectors/rest/mcp', 'connectors_config_import', {'config': config})
+    try:
+        error = json.loads(answer).get('error')
+    except (ValueError, AttributeError):
+        error = answer
+    if error:
+        return say(False, f'Kafka connector and Privacy flows refused by Connectors: {str(error)[:400]}')
     say(True, f'Kafka connector and four Privacy flows imported: {answer[:300]}')
     print('         Set the Kafka connector\'s address (baseUrl) to this site\'s broker in the Connectors screens.')
     return True

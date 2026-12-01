@@ -330,7 +330,7 @@ public final class Identification
 			launcher.setCreator(pCreator);
 		// the engine's token threads are created on demand by the thread that submits work and keep its context class
 		// loader: launched with this module's loader, a later reload of the module leaves them on a stopped loader and every
-		// token they pick dies in log4j, silently, for every workflow of the instance until Tomcat restarts (seen 2026-10-22)
+		// token they pick dies in log4j, silently, for every workflow of the instance until Tomcat restarts
 		final Thread thread = Thread.currentThread();
 		final ClassLoader previous = thread.getContextClassLoader();
 		thread.setContextClassLoader(WorkflowEngine.class.getClassLoader());

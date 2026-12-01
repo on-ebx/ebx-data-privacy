@@ -209,7 +209,7 @@ public final class AnalyseDomainService implements UserService<RecordEntitySelec
 			pContext.includeSchemaNodesMatching(Path.parse("/root/RegisteredDomain"));
 			pContext.setPermissionRule(pRule -> {
 				final Adaptation dataset = pRule.getEntitySelection().getDataset();
-				// getStringName, never toString (CLAUDE.md §9): the rule would never match
+				// getStringName, never toString: the rule would never match
 				return PrivacyRoles.can(pRule.getSession(), PrivacyRoles.Capability.ANALYSE_DOMAIN)
 					&& DomainAnalyzer.PRIVACY_DATASET.equals(dataset.getAdaptationName().getStringName())
 					&& DomainAnalyzer.PRIVACY_DATASPACE.equals(dataset.getHome().getKey().getName())

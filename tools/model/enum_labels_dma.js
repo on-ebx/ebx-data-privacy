@@ -1,5 +1,5 @@
-// Labels of the enumeration values of PrivacyGovernance, written through the DMA screen (6.3.0-rc4 exposes these facets
-// neither to Data Services nor to the data-model MCP server). Same words as Localized.code in the module.
+// Labels of the enumeration values of PrivacyGovernance, written through the DMA screen.
+// Same words as Localized.code in the module.
 //
 // Use, in a browser signed in to EBX as an administrator:
 //   1. once: localStorage.setItem('__codes', <the JSON printed by: python3 tools/model/enum_codes.py>)

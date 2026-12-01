@@ -4,7 +4,7 @@
   EBX_AUTHORIZATION='Basic …' register.py [--cron '0 5 * * * ?']
 
 Task privacy|PrivacyMaintenance = com.on.ebx.privacy.scheduler.PrivacyScheduledTask of module ebx-privacy (no
-userReference: CLAUDE.md §2), schedule privacy|PrivacyMaintenanceHourly every hour at :05 by default, all steps,
+userReference), schedule privacy|PrivacyMaintenanceHourly every hour at :05 by default, all steps,
 retention 60 months. Bodies are bare JSON arrays (not the Data Services envelope); a schedule's start is read as UTC.
 On an instance whose scheduler holds the marker "_$_ALL_GROUPS_PAUSED_$_" (a migrated repository), a new group stays
 paused: only schedules/resume-all lifts it, and it resumes every other paused schedule too - left to the administrator.

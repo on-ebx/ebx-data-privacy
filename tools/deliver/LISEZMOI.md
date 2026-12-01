@@ -20,7 +20,7 @@ qui décrit les domaines de démonstration FastTrack (`package.py --with-registe
 
 ## Prérequis sur l'instance cible
 
-- ON EBX **6.3** (rejoué de bout en bout sur un dépôt 6.3.0-rc4 vide le 2026-10-24 : toutes les étapes et tous les contrôles passent, 21 s), langues `fr-FR` et `en-US` actives, un compte administrateur, Python 3.
+- ON EBX **6.3**, langues `fr-FR` et `en-US` actives, un compte administrateur, Python 3.
 - Modules déployés : **ebx-connectors** (flux, contrat) et **ebx-layout-designer** (le modèle déclare ses formulaires :
   sans lui, la publication du modèle est refusée). **ebx-perspective-admin** est facultatif (sans lui, la perspective est à
   créer à la main).
@@ -47,10 +47,8 @@ qui décrit les domaines de démonstration FastTrack (`package.py --with-registe
 Sur une instance où le planificateur a été mis en pause globale (dépôt migré), la tâche reste en pause tant que
 l'administrateur ne la relance pas (Administration → Planificateur).
 
-## Vérifié sur une instance vierge
+## Tests
 
-Rejoué sur un dépôt 6.3.0-rc4 vide le 2026-10-24 (wars du cœur, ebx-connectors, ebx-layout-designer, ebx-perspective-admin, aucun
-add-on), puis la suite de tests passée dessus avec les comptes de `tools/security/test_users.py` : échéances, personnes, contrôles
-et violations passent ; le workflow des demandes passe 12 sur 13 (le dossier d'accès est vide sans domaine métier enregistré). Les
-autres tests demandent les domaines de démonstration FastTrack (BtoCCustomers, le modèle KYC) ou le registre d'exemple, absents
-d'une instance vierge par construction.
+La suite de tests se lance avec les comptes de `tools/security/test_users.py`. Le dossier d'accès est vide sans domaine métier
+enregistré, et plusieurs tests demandent les domaines de démonstration FastTrack (BtoCCustomers, le modèle KYC) ou le registre
+d'exemple, absents d'une instance vierge par construction.

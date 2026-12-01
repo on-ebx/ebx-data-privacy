@@ -311,7 +311,7 @@ public final class DemoReset
 		final ClassLoader previous = thread.getContextClassLoader();
 		try
 		{
-			// the engine's pools keep the loader of the thread that feeds them (CLAUDE.md §10): never this module's
+			// the engine's pools keep the loader of the thread that feeds them: never this module's
 			thread.setContextClassLoader(WorkflowEngine.class.getClassLoader());
 			final WorkflowEngine engine = WorkflowEngine.getFromRepository(this.repository, this.session);
 			final PublishedProcessKey publication = PublishedProcessKey.forName(com.on.ebx.privacy.identification.Identification.WORKFLOW);
